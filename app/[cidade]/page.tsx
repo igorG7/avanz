@@ -96,7 +96,7 @@ export default async function CidadePage({
               <span aria-hidden className="shrink-0">›</span>
               <span className="min-w-0 truncate text-white/80">Lotes em {c.nome}</span>
             </nav>
-            <h1 className="mt-8 max-w-3xl font-display text-4xl font-bold leading-[1.08] text-white sm:text-5xl">
+            <h1 className="mt-8 max-w-3xl text-balance font-display text-4xl font-bold leading-[1.08] text-white sm:text-5xl">
               Lotes em {c.nome}
             </h1>
             {c.resumo && (
@@ -104,7 +104,7 @@ export default async function CidadePage({
                 {c.resumo}
               </p>
             )}
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-col gap-3 whitespace-nowrap sm:flex-row sm:flex-wrap">
               <a href="#empreendimentos" className="btn-primary">
                 Ver empreendimentos
                 <Icon name="arrow-right" size={18} />

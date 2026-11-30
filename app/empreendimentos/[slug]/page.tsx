@@ -99,7 +99,7 @@ export default async function EmpreendimentoPage({
             <span className="eyebrow mt-8 block !text-orange-bright">
               {emp.cidade} · MG
             </span>
-            <h1 className="mt-3 max-w-3xl font-display text-4xl font-bold leading-[1.08] text-white sm:text-5xl">
+            <h1 className="mt-3 max-w-3xl text-balance font-display text-4xl font-bold leading-[1.08] text-white sm:text-5xl">
               Lotes no {emp.nome}, em {emp.cidade}
             </h1>
             {emp.beneficio && (
@@ -107,15 +107,17 @@ export default async function EmpreendimentoPage({
                 {emp.beneficio}
               </p>
             )}
-            <div className="mt-8 flex flex-wrap gap-3">
+            {/* Phones stack full-width buttons; the long label is shortened there so it fits one line. */}
+            <div className="mt-8 flex flex-col gap-3 whitespace-nowrap sm:flex-row sm:flex-wrap">
               <a
                 href={buildWhatsAppLink(msg)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary"
+                className="btn-primary max-[399px]:px-5"
               >
-                <Icon name="whatsapp" size={18} />
-                Consultar disponibilidade e condições
+                <Icon name="whatsapp" size={18} className="shrink-0" />
+                <span className="sm:hidden">Consultar disponibilidade</span>
+                <span className="hidden sm:inline">Consultar disponibilidade e condições</span>
               </a>
               <a href="#lotes" className="btn-ghost-light">
                 Ver lotes
