@@ -160,7 +160,7 @@ export function ImovelDetalhe({
                 <Galeria
                   fotos={fotos}
                   // Alt names the place too, so a photo still makes sense out of context.
-                  alt={titulo.toLowerCase().includes(cidade.toLowerCase()) ? titulo : `${titulo}, ${cidade}`}
+                  alt={cidade === NAO_INFORMADO || titulo.toLowerCase().includes(cidade.toLowerCase()) ? titulo : `${titulo}, ${cidade}`}
                   legendas={legendas}
                   badge={badge}
                 />
