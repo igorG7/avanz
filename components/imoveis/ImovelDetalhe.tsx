@@ -297,7 +297,7 @@ export function ImovelDetalhe({
                       </dt>
                       <dd
                         className={`mt-2 font-display text-base font-semibold ${
-                          c.value === NAO_INFORMADO ? "text-muted/70" : "text-navy"
+                          c.value === NAO_INFORMADO ? "text-muted" : "text-navy"
                         }`}
                       >
                         {c.value}

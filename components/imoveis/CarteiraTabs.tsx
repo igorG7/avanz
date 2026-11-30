@@ -46,7 +46,7 @@ export function CarteiraTabs({ atual }: { atual: Carteira }) {
             {tab.label}
             <span
               className={`ml-2 text-[11px] font-medium ${
-                active ? "text-white/60" : "text-muted/60"
+                active ? "text-white/70" : "text-muted"
               }`}
             >
               {tab.hint}
