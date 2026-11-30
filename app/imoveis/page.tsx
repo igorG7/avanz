@@ -142,8 +142,8 @@ export default async function ImoveisPage({
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/75">
               {HIGHLIGHTS.map((h) => (
                 <li key={h.label} className="flex items-center gap-2">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/5 text-orange-bright">
-                    <Icon name={h.icon} size={14} />
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/5 text-orange-bright">
+                    <Icon name={h.icon} size={18} />
                   </span>
                   {h.label}
                 </li>
