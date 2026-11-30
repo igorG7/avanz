@@ -83,18 +83,18 @@ export default async function EmpreendimentoPage({
         <section className="relative isolate overflow-hidden bg-navy text-white">
           {emp.capa && <CapaDeFundo src={emp.capa} />}
           <div className="container-content py-16 sm:py-20">
-            <nav aria-label="Trilha" className="text-xs text-white/60">
-              <Link href="/" className="hover:text-white">Início</Link>
-              {" › "}
+            <nav aria-label="Trilha" className="flex min-w-0 gap-1 whitespace-nowrap text-xs text-white/60">
+              <Link href="/" className="shrink-0 hover:text-white">Início</Link>
+              <span aria-hidden className="shrink-0">›</span>
               {cidade ? (
-                <Link href={cidadePath(cidade)} className="hover:text-white">
+                <Link href={cidadePath(cidade)} className="min-w-0 truncate hover:text-white">
                   Lotes em {cidade.nome}
                 </Link>
               ) : (
-                <Link href="/imoveis" className="hover:text-white">Imóveis</Link>
+                <Link href="/imoveis" className="shrink-0 hover:text-white">Imóveis</Link>
               )}
-              {" › "}
-              <span className="text-white/80">{emp.nome}</span>
+              <span aria-hidden className="shrink-0">›</span>
+              <span title={emp.nome} className="min-w-0 truncate text-white/80">{emp.nome}</span>
             </nav>
             <span className="eyebrow mt-8 block !text-orange-bright">
               {emp.cidade} · MG

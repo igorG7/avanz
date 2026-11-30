@@ -91,10 +91,10 @@ export default async function CidadePage({
         <section className="relative isolate overflow-hidden bg-navy text-white">
           {c.capa && <CapaDeFundo src={c.capa} />}
           <div className="container-content py-16 sm:py-20">
-            <nav aria-label="Trilha" className="text-xs text-white/60">
-              <Link href="/" className="hover:text-white">Início</Link>
-              {" › "}
-              <span className="text-white/80">Lotes em {c.nome}</span>
+            <nav aria-label="Trilha" className="flex min-w-0 gap-1 whitespace-nowrap text-xs text-white/60">
+              <Link href="/" className="shrink-0 hover:text-white">Início</Link>
+              <span aria-hidden className="shrink-0">›</span>
+              <span className="min-w-0 truncate text-white/80">Lotes em {c.nome}</span>
             </nav>
             <h1 className="mt-8 max-w-3xl font-display text-4xl font-bold leading-[1.08] text-white sm:text-5xl">
               Lotes em {c.nome}

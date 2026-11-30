@@ -115,25 +115,28 @@ export function ImovelDetalhe({
 
             <nav
               aria-label="Caminho"
-              className="mt-6 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-muted"
+              // One line only: the last segment truncates with "…" instead of wrapping.
+              className="mt-6 flex min-w-0 items-center gap-x-1.5 whitespace-nowrap text-sm text-muted"
             >
-              <Link href="/" className="hover:text-navy">
+              <Link href="/" className="shrink-0 hover:text-navy">
                 Início
               </Link>
-              <span aria-hidden className="text-base text-muted/60">
+              <span aria-hidden className="shrink-0 text-base text-muted/60">
                 ›
               </span>
-              <Link href={voltarHref} className="hover:text-navy">
+              <Link href={voltarHref} className="shrink-0 hover:text-navy">
                 Imóveis
               </Link>
-              <span aria-hidden className="text-base text-muted/60">
+              <span aria-hidden className="shrink-0 text-base text-muted/60">
                 ›
               </span>
-              <span className="font-medium text-navy">{breadcrumb}</span>
+              <span title={breadcrumb} className="min-w-0 truncate font-medium text-navy">
+                {breadcrumb}
+              </span>
             </nav>
 
             <div className="mt-8 max-w-4xl">
-              <span className="text-xs font-semibold uppercase tracking-widest text-orange-deep">
+              <span className="text-sm font-semibold uppercase tracking-widest text-orange-deep">
                 {eyebrow}
               </span>
               <h1 className="mt-2 font-display text-3xl font-bold leading-tight text-navy sm:text-4xl">
@@ -155,8 +158,9 @@ export function ImovelDetalhe({
               )}
             </div>
 
-            <aside>
-              <div className="rounded-card border border-line bg-white p-6 shadow-card">
+            {/* min-w-0: the one-line buttons must not widen the grid column on 320px phones. */}
+            <aside className="min-w-0">
+              <div className="rounded-card border border-line bg-white p-6 shadow-card max-[399px]:p-4">
                 <div className="flex items-center justify-between gap-3">
                   <span className="rounded-pill bg-offwhite px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-muted">
                     REF · {referencia}
@@ -169,7 +173,7 @@ export function ImovelDetalhe({
                 </div>
 
                 <div className="mt-5">
-                  <span className="text-xs font-semibold uppercase tracking-widest text-orange-deep">
+                  <span className="text-sm font-semibold uppercase tracking-widest text-orange-deep">
                     Valor
                   </span>
                   <p className="mt-2 font-display text-3xl font-bold text-navy">
@@ -202,18 +206,18 @@ export function ImovelDetalhe({
                     href={ctaLinkVisita}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-primary w-full"
+                    className="btn-primary w-full whitespace-nowrap max-[399px]:px-4 max-[399px]:text-sm"
                   >
-                    <Icon name="calendar" size={18} />
+                    <Icon name="calendar" size={18} className="shrink-0" />
                     Agendar visita
                   </a>
                   <a
                     href={ctaLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-secondary w-full"
+                    className="btn-secondary w-full whitespace-nowrap max-[399px]:px-4 max-[399px]:text-sm"
                   >
-                    <Icon name="whatsapp" size={16} />
+                    <Icon name="whatsapp" size={18} className="shrink-0" />
                     Falar com a Avanz
                   </a>
                 </div>
@@ -223,9 +227,9 @@ export function ImovelDetalhe({
                     href={shareLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-card border border-line bg-offwhite px-4 py-2.5 text-sm font-semibold text-navy transition hover:border-orange/40 hover:text-orange-deep"
+                    className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-card border border-line bg-offwhite px-4 py-2.5 text-sm font-semibold text-navy transition hover:border-orange/40 hover:text-orange-deep max-[399px]:px-3 max-[399px]:text-[0.875rem]"
                   >
-                    <Icon name="share" size={16} />
+                    <Icon name="share" size={18} className="shrink-0" />
                     Compartilhar via WhatsApp
                   </a>
                 </div>
