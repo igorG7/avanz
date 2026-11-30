@@ -115,21 +115,24 @@ export function ImovelDetalhe({
 
             <nav
               aria-label="Caminho"
-              className="mt-6 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-muted"
+              // One line only: the last segment truncates with "…" instead of wrapping.
+              className="mt-6 flex min-w-0 items-center gap-x-1.5 whitespace-nowrap text-sm text-muted"
             >
-              <Link href="/" className="hover:text-navy">
+              <Link href="/" className="shrink-0 hover:text-navy">
                 Início
               </Link>
-              <span aria-hidden className="text-base text-muted/60">
+              <span aria-hidden className="shrink-0 text-base text-muted/60">
                 ›
               </span>
-              <Link href={voltarHref} className="hover:text-navy">
+              <Link href={voltarHref} className="shrink-0 hover:text-navy">
                 Imóveis
               </Link>
-              <span aria-hidden className="text-base text-muted/60">
+              <span aria-hidden className="shrink-0 text-base text-muted/60">
                 ›
               </span>
-              <span className="font-medium text-navy">{breadcrumb}</span>
+              <span title={breadcrumb} className="min-w-0 truncate font-medium text-navy">
+                {breadcrumb}
+              </span>
             </nav>
 
             <div className="mt-8 max-w-4xl">
