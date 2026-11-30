@@ -158,8 +158,9 @@ export function ImovelDetalhe({
               )}
             </div>
 
-            <aside>
-              <div className="rounded-card border border-line bg-white p-6 shadow-card">
+            {/* min-w-0: the one-line buttons must not widen the grid column on 320px phones. */}
+            <aside className="min-w-0">
+              <div className="rounded-card border border-line bg-white p-6 shadow-card max-[399px]:p-4">
                 <div className="flex items-center justify-between gap-3">
                   <span className="rounded-pill bg-offwhite px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-muted">
                     REF · {referencia}
@@ -226,7 +227,7 @@ export function ImovelDetalhe({
                     href={shareLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-card border border-line bg-offwhite px-4 py-2.5 text-sm font-semibold text-navy transition hover:border-orange/40 hover:text-orange-deep max-[399px]:px-3"
+                    className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-card border border-line bg-offwhite px-4 py-2.5 text-sm font-semibold text-navy transition hover:border-orange/40 hover:text-orange-deep max-[399px]:px-3 max-[399px]:text-[0.875rem]"
                   >
                     <Icon name="share" size={18} className="shrink-0" />
                     Compartilhar via WhatsApp
