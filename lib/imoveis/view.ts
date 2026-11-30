@@ -147,7 +147,7 @@ export function partnerUnitToCard(u: PartnerUnit): ImovelCardVM {
     badge: "Parceiro",
     eyebrow: local ? `Lote · ${local}` : "Lote",
     titulo: loteQuadra || titleCase(u.title),
-    meta: undefined,
+    meta: formatArea(u.area),
     preco: formatPreco(u.price),
     carteira: "parceiros",
   };
@@ -230,8 +230,9 @@ export function buildFichaTecnica(p: Property): Caracteristica[] {
 export function buildFichaParceiro(u: PartnerUnit): Caracteristica[] {
   return [
     { label: "Tipo", value: "Lote" },
-    { label: "Área", value: NAO_INFORMADO },
-    { label: "Situação", value: NAO_INFORMADO },
+    { label: "Área", value: formatArea(u.area) ?? NAO_INFORMADO },
+    // The API only serves units that were available at the last sync.
+    { label: "Situação", value: "Disponível" },
     { label: "Topografia", value: NAO_INFORMADO },
     { label: "Lote", value: u.lot || NAO_INFORMADO },
     { label: "Quadra", value: u.block || NAO_INFORMADO },

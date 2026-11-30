@@ -67,6 +67,8 @@ export type PartnerUnit = {
   developmentCode: string;
   /** Ausente quando a origem não informa — exibir "sob consulta". */
   price?: number;
+  /** m²; ausente quando a origem não informa. */
+  area?: number;
   photos: PartnerPhoto[];
 };
 
