@@ -26,10 +26,10 @@ export function FinalCTA({
         }}
       />
       <div className="container-content relative py-20 text-center">
-        <h2 className="mx-auto max-w-2xl font-display text-3xl font-bold leading-tight text-white sm:text-4xl">
+        <h2 className="mx-auto max-w-2xl text-balance font-display text-3xl font-bold leading-tight text-white sm:text-4xl">
           {title}
         </h2>
-        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
+        <p className="mx-auto mt-4 max-w-xl text-pretty text-base leading-relaxed text-white/75 sm:text-lg">
           {body}
         </p>
         <a

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { listProperties } from "@/lib/api/imoveis";
 import type { Property } from "@/lib/api/types";
+import { artigoPath, artigos, blogPublicado } from "@/lib/content/blog";
 import { cidadePath, cidades } from "@/lib/content/cidades";
 import { empreendimentos } from "@/lib/content/empreendimentos";
 import { absoluteUrl } from "@/lib/site";
@@ -32,6 +33,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         url: absoluteUrl(`/empreendimentos/${e.slug}`),
         changeFrequency: "weekly" as const,
         priority: 0.9,
+      })),
+    ...(blogPublicado
+      ? [{ url: absoluteUrl("/blog"), changeFrequency: "weekly" as const, priority: 0.6 }]
+      : []),
+    ...artigos
+      .filter((a) => a.publicado)
+      .map((a) => ({
+        url: absoluteUrl(artigoPath(a)),
+        lastModified: new Date(a.atualizadoEm ?? a.publicadoEm),
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
       })),
     ...imoveis.map((p) => ({
       url: absoluteUrl(`/imoveis/${p.slug}`),
