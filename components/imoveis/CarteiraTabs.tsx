@@ -21,9 +21,9 @@ export function CarteiraTabs({ atual }: { atual: Carteira }) {
     <div
       role="tablist"
       aria-label="Carteira de imóveis"
-      // Never wraps: wrapping pushed the second tab under the first and broke the
-      // pill. On phones both tabs share the width and the hint is hidden.
-      className="flex w-full gap-1 rounded-pill border border-line bg-white p-1 shadow-card sm:inline-flex sm:w-auto"
+      // Phones stack the tabs, each a full-width pill; free wrapping used to leave
+      // the second tab half under the first and broke the pill shape.
+      className="flex w-full flex-col gap-1 rounded-[28px] border border-line bg-white p-1 shadow-card sm:inline-flex sm:w-auto sm:flex-row sm:rounded-pill"
     >
       {TABS.map((tab) => {
         const active = tab.value === atual;
@@ -37,7 +37,7 @@ export function CarteiraTabs({ atual }: { atual: Carteira }) {
                 ? "/imoveis"
                 : `/imoveis?carteira=${tab.value}`
             }
-            className={`flex-1 whitespace-nowrap rounded-pill px-3 py-2.5 text-center text-[0.875rem] font-semibold transition sm:flex-none sm:px-5 sm:text-left sm:text-sm ${
+            className={`whitespace-nowrap rounded-pill px-5 py-2.5 text-sm font-semibold transition ${
               active
                 ? "bg-navy text-white"
                 : "text-muted hover:bg-offwhite hover:text-navy"
@@ -45,7 +45,7 @@ export function CarteiraTabs({ atual }: { atual: Carteira }) {
           >
             {tab.label}
             <span
-              className={`ml-2 hidden text-[11px] font-medium sm:inline ${
+              className={`ml-2 text-[11px] font-medium ${
                 active ? "text-white/60" : "text-muted/60"
               }`}
             >
