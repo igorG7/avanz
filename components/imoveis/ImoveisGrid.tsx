@@ -10,6 +10,8 @@ type Props = {
   intro?: string;
   showHeader?: boolean;
   showLink?: boolean;
+  /** Bottom button to a filtered vitrine; replaces the default "Ver mais oportunidades". */
+  verTodos?: { href: string; label: string };
 };
 
 export function ImoveisGrid({
@@ -19,7 +21,9 @@ export function ImoveisGrid({
   intro = "Seleção atualizada, novos, oportunidades raras ou parcerias diretas com proprietário. Confirme disponibilidade pelo WhatsApp.",
   showHeader = true,
   showLink = true,
+  verTodos,
 }: Props) {
+  const rodape = verTodos ?? (showLink ? { href: "/imoveis", label: "Ver mais oportunidades" } : undefined);
   return (
     <section id="imoveis" className="bg-offwhite">
       <div className="container-content py-20">
@@ -63,13 +67,13 @@ export function ImoveisGrid({
           </div>
         )}
 
-        {showLink && (
+        {rodape && imoveis.length > 0 && (
           <div className="mt-12 flex justify-center">
             <Link
-              href="/imoveis"
+              href={rodape.href}
               className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-pill bg-navy px-7 py-3.5 font-semibold text-white transition hover:bg-orange max-sm:w-full max-sm:max-w-sm max-[399px]:px-5"
             >
-              Ver mais oportunidades
+              {rodape.label}
               <Icon name="arrow-right" size={16} className="shrink-0" />
             </Link>
           </div>

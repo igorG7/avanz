@@ -56,6 +56,9 @@ export async function generateMetadata({
   };
 }
 
+/** Lots shown on the page; the button opens the filtered vitrine with all of them. */
+const LOTES_NA_PAGINA = 6;
+
 export default async function EmpreendimentoPage({
   params,
 }: {
@@ -153,12 +156,20 @@ export default async function EmpreendimentoPage({
 
         {/* 02 · Lotes disponíveis */}
         <div id="lotes">
+          {/* A short preview here; the filtered vitrine shows every lot with sorting and filters. */}
           <ImoveisGrid
-            imoveis={lotes.map(propertyToCard)}
+            imoveis={lotes.slice(0, LOTES_NA_PAGINA).map(propertyToCard)}
             eyebrow="Lotes disponíveis"
             title={`Lotes no ${emp.nome}`}
             intro="Disponibilidade e condições confirmadas pelo consultor no atendimento."
             showLink={false}
+            verTodos={{
+              href: `/imoveis?${new URLSearchParams({ tipo: "lote", loteamento: emp.development })}`,
+              label:
+                lotes.length > LOTES_NA_PAGINA
+                  ? `Ver todos os ${lotes.length} lotes`
+                  : "Ver todos os lotes",
+            }}
           />
         </div>
 
