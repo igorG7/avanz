@@ -64,7 +64,7 @@
   }
 
   .eyebrow {
-    @apply inline-block text-xs font-semibold uppercase tracking-[0.2em] text-orange-deep;
+    @apply inline-block text-sm font-semibold uppercase tracking-[0.2em] text-orange-deep;
   }
 
   .section-title {

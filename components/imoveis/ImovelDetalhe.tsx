@@ -133,7 +133,7 @@ export function ImovelDetalhe({
             </nav>
 
             <div className="mt-8 max-w-4xl">
-              <span className="text-xs font-semibold uppercase tracking-widest text-orange-deep">
+              <span className="text-sm font-semibold uppercase tracking-widest text-orange-deep">
                 {eyebrow}
               </span>
               <h1 className="mt-2 font-display text-3xl font-bold leading-tight text-navy sm:text-4xl">
@@ -169,7 +169,7 @@ export function ImovelDetalhe({
                 </div>
 
                 <div className="mt-5">
-                  <span className="text-xs font-semibold uppercase tracking-widest text-orange-deep">
+                  <span className="text-sm font-semibold uppercase tracking-widest text-orange-deep">
                     Valor
                   </span>
                   <p className="mt-2 font-display text-3xl font-bold text-navy">
