@@ -147,7 +147,7 @@ export function partnerUnitToCard(u: PartnerUnit): ImovelCardVM {
     badge: "Parceiro",
     eyebrow: local ? `Lote · ${local}` : "Lote",
     titulo: loteQuadra || titleCase(u.title),
-    meta: undefined,
+    meta: formatArea(u.area),
     preco: formatPreco(u.price),
     carteira: "parceiros",
   };
@@ -230,7 +230,7 @@ export function buildFichaTecnica(p: Property): Caracteristica[] {
 export function buildFichaParceiro(u: PartnerUnit): Caracteristica[] {
   return [
     { label: "Tipo", value: "Lote" },
-    { label: "Área", value: NAO_INFORMADO },
+    { label: "Área", value: formatArea(u.area) ?? NAO_INFORMADO },
     { label: "Situação", value: NAO_INFORMADO },
     { label: "Topografia", value: NAO_INFORMADO },
     { label: "Lote", value: u.lot || NAO_INFORMADO },

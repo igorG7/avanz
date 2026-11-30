@@ -24,8 +24,11 @@ import { absoluteUrl, metaDescription } from "@/lib/site";
 
 type Params = { developmentCode: string; id: string };
 
-const AVISO =
-  "Unidade da carteira do nosso parceiro J.Lemara, lida ao vivo do acervo dele. Área, topografia e documentação são confirmadas pelo consultor antes da visita.";
+// The API serves a periodically synced copy of the partner catalog, not a live read.
+function aviso(temArea: boolean): string {
+  const confere = temArea ? "Topografia e documentação são confirmadas" : "Área, topografia e documentação são confirmadas";
+  return `Unidade da carteira do nosso parceiro J.Lemara, atualizada a partir do acervo dele. ${confere} pelo consultor antes da visita.`;
+}
 
 export async function generateMetadata({
   params,
@@ -122,7 +125,7 @@ export default async function ParceiroPage({
       badge="Parceiro"
       ficha={buildFichaParceiro(unidade)}
       fotos={fotos}
-      aviso={AVISO}
+      aviso={aviso(typeof unidade.area === "number")}
       descricaoCurta={local ? `lote em ${local}` : "lote"}
       url={absoluteUrl(partnerHref(unidade.developmentCode, unidade.id))}
       similares={similares}
