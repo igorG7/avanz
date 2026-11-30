@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { WHATSAPP_DISPLAY, buildWhatsAppLink } from "@/lib/whatsapp";
 import { Icon } from "@/components/ui/Icon";
+import { blogPublicado } from "@/lib/content/blog";
 
 export function Footer() {
   const ctaLink = buildWhatsAppLink(
@@ -44,6 +45,13 @@ export function Footer() {
                 Imóveis
               </Link>
             </li>
+            {blogPublicado && (
+              <li>
+                <Link href="/blog" className="hover:text-white">
+                  Blog
+                </Link>
+              </li>
+            )}
             <li>
               <Link href="/#sobre" className="hover:text-white">
                 Sobre
