@@ -28,7 +28,8 @@ export const cidades: Cidade[] = [
   {
     slug: "mateus-leme",
     nome: "Mateus Leme",
-    publicado: false,
+    // Publicada pelo Igor em 30/11/2026, junto com Estrela do Sul e Santa Clara.
+    publicado: true,
     // Acessos e natureza confirmados pelo Igor em 25/11/2026.
     // Tempo até o centro de BH pelo Google Maps, a partir do Santa Clara, perto
     // do centro da cidade (print do Igor, 27/11/2026: 1h13, 58,8 km).
