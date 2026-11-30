@@ -21,9 +21,9 @@ export function CarteiraTabs({ atual }: { atual: Carteira }) {
     <div
       role="tablist"
       aria-label="Carteira de imóveis"
-      // On phones the two tabs share the row (one column each) instead of wrapping,
-      // which broke the pill shape; from sm up they sit inline as a pill.
-      className="grid w-full grid-cols-2 gap-1 rounded-card border border-line bg-white p-1 shadow-card sm:inline-flex sm:w-auto sm:rounded-pill"
+      // Never wraps: wrapping pushed the second tab under the first and broke the
+      // pill. On phones both tabs share the width and the hint is hidden.
+      className="flex w-full gap-1 rounded-pill border border-line bg-white p-1 shadow-card sm:inline-flex sm:w-auto"
     >
       {TABS.map((tab) => {
         const active = tab.value === atual;
@@ -37,7 +37,7 @@ export function CarteiraTabs({ atual }: { atual: Carteira }) {
                 ? "/imoveis"
                 : `/imoveis?carteira=${tab.value}`
             }
-            className={`flex flex-col items-center rounded-[10px] px-3 py-2.5 text-center text-sm font-semibold transition sm:block sm:rounded-pill sm:px-5 sm:text-left ${
+            className={`flex-1 whitespace-nowrap rounded-pill px-3 py-2.5 text-center text-[0.875rem] font-semibold transition sm:flex-none sm:px-5 sm:text-left sm:text-sm ${
               active
                 ? "bg-navy text-white"
                 : "text-muted hover:bg-offwhite hover:text-navy"
@@ -45,7 +45,7 @@ export function CarteiraTabs({ atual }: { atual: Carteira }) {
           >
             {tab.label}
             <span
-              className={`text-[11px] font-medium sm:ml-2 ${
+              className={`ml-2 hidden text-[11px] font-medium sm:inline ${
                 active ? "text-white/60" : "text-muted/60"
               }`}
             >
