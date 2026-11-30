@@ -3,8 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { buildWhatsAppLink } from "@/lib/whatsapp";
-import { Icon } from "@/components/ui/Icon";
 
 const NAV = [
   { href: "/imoveis", label: "Imóveis" },
@@ -15,9 +13,6 @@ const NAV = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
-  const ctaLink = buildWhatsAppLink(
-    "Olá! Vim pelo site da Avanz. Quero entender as opções disponíveis."
-  );
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-navy/95 backdrop-blur supports-[backdrop-filter]:bg-navy/80">
@@ -47,16 +42,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-2">
-          <a
-            href={ctaLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-primary !gap-1.5 !py-2 !px-3.5 text-xs sm:!gap-2 sm:!py-2.5 sm:!px-5 sm:text-sm"
-          >
-            <Icon name="whatsapp" size={16} className="sm:h-[18px] sm:w-[18px]" />
-            <span className="hidden sm:inline">Falar com a Avanz</span>
-            <span className="sm:hidden">WhatsApp</span>
-          </a>
+          {/* No WhatsApp button here: the floating one is on screen all the time. */}
           <button
             type="button"
             aria-label="Abrir menu"

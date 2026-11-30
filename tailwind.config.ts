@@ -27,6 +27,12 @@ const config: Config = {
         muted: "#64748B",
         line: "#E5E7EB",
       },
+      // Body copy one step larger than Tailwind's defaults (Igor, 30/11/2026):
+      // sm 14 → 16px, base 16 → 18px. Other sizes keep the defaults.
+      fontSize: {
+        sm: ["1rem", { lineHeight: "1.5rem" }],
+        base: ["1.125rem", { lineHeight: "1.75rem" }],
+      },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
         display: ["var(--font-montserrat)", "var(--font-inter)", "system-ui", "sans-serif"],
