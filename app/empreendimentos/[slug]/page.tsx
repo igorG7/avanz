@@ -135,8 +135,8 @@ export default async function EmpreendimentoPage({
                     <dt className="text-xs uppercase tracking-widest text-white/60">
                       {r.rotulo}
                     </dt>
-                    <dd className="mt-1 font-display text-lg font-semibold">
-                      {r.valor}
+                    <dd className="mt-1 text-pretty font-display text-lg font-semibold">
+                      {r.valor.replace(/R\$ /g, "R$ ")}
                     </dd>
                   </div>
                 ))}
@@ -278,7 +278,10 @@ export default async function EmpreendimentoPage({
                       .map(([rotulo, valor]) => (
                         <div key={rotulo} className="flex justify-between gap-4 py-3">
                           <dt className="text-muted">{rotulo}</dt>
-                          <dd className="font-semibold text-navy">{valor}</dd>
+                          {/* "R$" never splits from its number; balance avoids a lone word. */}
+                          <dd className="text-balance text-right font-semibold text-navy">
+                            {valor?.replace(/R\$ /g, "R$ ")}
+                          </dd>
                         </div>
                       ))}
                   </dl>

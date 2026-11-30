@@ -268,7 +268,7 @@ export function FiltrosImoveis({
 
         <button
           type="submit"
-          className="mt-5 w-full rounded-pill bg-orange px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-bright"
+          className="mx-auto mt-5 block w-full max-w-sm rounded-pill bg-orange px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-bright"
         >
           Aplicar
         </button>

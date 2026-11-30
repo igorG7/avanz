@@ -67,10 +67,10 @@ export function ImoveisGrid({
           <div className="mt-12 flex justify-center">
             <Link
               href="/imoveis"
-              className="inline-flex items-center justify-center gap-2 rounded-pill bg-navy px-7 py-3.5 font-semibold text-white transition hover:bg-orange"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-pill bg-navy px-7 py-3.5 font-semibold text-white transition hover:bg-orange max-sm:w-full max-sm:max-w-sm max-[399px]:px-5"
             >
               Ver mais oportunidades
-              <Icon name="arrow-right" size={16} />
+              <Icon name="arrow-right" size={16} className="shrink-0" />
             </Link>
           </div>
         )}

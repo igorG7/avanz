@@ -105,12 +105,13 @@ export function ImovelDetalhe({
           <div className="container-content pt-10 sm:pt-12">
             <Link
               href={voltarHref}
-              className="inline-flex items-center gap-2 rounded-pill border border-line bg-white px-4 py-2 text-sm font-semibold text-navy shadow-card transition hover:border-orange/40 hover:text-orange-deep"
+              // Back link, not a call to action: it stays compact and on one line.
+              className="inline-flex max-w-full items-center gap-2 whitespace-nowrap rounded-pill border border-line bg-white px-4 py-2 text-sm font-semibold text-navy shadow-card transition hover:border-orange/40 hover:text-orange-deep"
             >
-              <span aria-hidden className="rotate-180">
+              <span aria-hidden className="shrink-0 rotate-180">
                 <Icon name="arrow-right" size={14} />
               </span>
-              {voltarLabel}
+              <span className="min-w-0 truncate">{voltarLabel}</span>
             </Link>
 
             <nav
