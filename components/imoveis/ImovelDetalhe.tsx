@@ -205,18 +205,18 @@ export function ImovelDetalhe({
                     href={ctaLinkVisita}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-primary w-full"
+                    className="btn-primary w-full whitespace-nowrap max-[399px]:px-4 max-[399px]:text-sm"
                   >
-                    <Icon name="calendar" size={18} />
+                    <Icon name="calendar" size={18} className="shrink-0" />
                     Agendar visita
                   </a>
                   <a
                     href={ctaLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-secondary w-full"
+                    className="btn-secondary w-full whitespace-nowrap max-[399px]:px-4 max-[399px]:text-sm"
                   >
-                    <Icon name="whatsapp" size={16} />
+                    <Icon name="whatsapp" size={18} className="shrink-0" />
                     Falar com a Avanz
                   </a>
                 </div>
@@ -226,9 +226,9 @@ export function ImovelDetalhe({
                     href={shareLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-card border border-line bg-offwhite px-4 py-2.5 text-sm font-semibold text-navy transition hover:border-orange/40 hover:text-orange-deep"
+                    className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-card border border-line bg-offwhite px-4 py-2.5 text-sm font-semibold text-navy transition hover:border-orange/40 hover:text-orange-deep max-[399px]:px-3"
                   >
-                    <Icon name="share" size={16} />
+                    <Icon name="share" size={18} className="shrink-0" />
                     Compartilhar via WhatsApp
                   </a>
                 </div>
