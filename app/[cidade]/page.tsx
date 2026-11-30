@@ -160,16 +160,11 @@ export default async function CidadePage({
                     )}
                     <div className="flex flex-1 flex-col p-6">
                     <h3 className="font-display text-xl font-semibold text-navy">{emp.nome}</h3>
+                    {/* Only the lot count: size and price repeat the text below and the comparison table. */}
                     <p className="mt-2 text-sm text-muted">
-                      {[
-                        resumo.metragem,
-                        resumo.aPartirDe && `a partir de ${resumo.aPartirDe}`,
-                        resumo.quantidade
-                          ? `${resumo.quantidade} ${resumo.quantidade === 1 ? "lote" : "lotes"}`
-                          : "lotes sob consulta",
-                      ]
-                        .filter(Boolean)
-                        .join(" · ")}
+                      {resumo.quantidade
+                        ? `${resumo.quantidade} ${resumo.quantidade === 1 ? "lote disponível" : "lotes disponíveis"}`
+                        : "Lotes sob consulta"}
                     </p>
                     {emp.beneficio && (
                       <p className="mt-3 text-sm leading-relaxed text-ink">{emp.beneficio}</p>
