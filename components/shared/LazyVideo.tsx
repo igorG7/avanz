@@ -3,10 +3,11 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-type Props = { mp4: string; hevc?: string; poster: string };
+/** `descricao` names the video for screen readers; the poster image stays decorative. */
+type Props = { mp4: string; hevc?: string; poster: string; descricao: string };
 
 /** Muted looping video that only downloads when it gets near the viewport. */
-export function LazyVideo({ mp4, hevc, poster }: Props) {
+export function LazyVideo({ mp4, hevc, poster, descricao }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
 
@@ -27,7 +28,7 @@ export function LazyVideo({ mp4, hevc, poster }: Props) {
   }, []);
 
   return (
-    <div ref={ref} className="relative aspect-video overflow-hidden rounded-card bg-line">
+    <div ref={ref} role="img" aria-label={descricao} className="relative aspect-video overflow-hidden rounded-card bg-line">
       <Image src={poster} alt="" fill sizes="(min-width: 1024px) 1024px, 100vw" className="object-cover" />
       {inView && (
         <video
@@ -36,6 +37,7 @@ export function LazyVideo({ mp4, hevc, poster }: Props) {
           muted
           loop
           playsInline
+          aria-hidden
           poster={poster}
         >
           {/* HEVC first: lighter; browsers without it fall through to H.264 */}

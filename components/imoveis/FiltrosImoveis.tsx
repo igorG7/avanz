@@ -130,9 +130,9 @@ export function FiltrosImoveis({
 
       {opcoes.tipos && opcoes.tipos.length > 0 && (
         <div className="mt-5">
-          <h3 className="text-[0.875rem] font-semibold uppercase tracking-[0.2em] text-white/60">
+          <h2 className="text-[0.875rem] font-semibold uppercase tracking-[0.2em] text-white/60">
             Tipo
-          </h3>
+          </h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {opcoes.tipos.map((t) => (
               <Pill
@@ -150,9 +150,9 @@ export function FiltrosImoveis({
 
       {opcoes.cidades.length > 0 && (
         <div className="mt-6 border-t border-white/10 pt-5">
-          <h3 className="text-[0.875rem] font-semibold uppercase tracking-[0.2em] text-white/60">
+          <h2 className="text-[0.875rem] font-semibold uppercase tracking-[0.2em] text-white/60">
             Cidade
-          </h3>
+          </h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {opcoes.cidades.map((c) => (
               <Pill
@@ -170,10 +170,11 @@ export function FiltrosImoveis({
 
       {opcoes.loteamentos.length > 0 && (
         <div className="mt-6 border-t border-white/10 pt-5">
-          <h3 className="text-[0.875rem] font-semibold uppercase tracking-[0.2em] text-white/60">
+          <h2 className="text-[0.875rem] font-semibold uppercase tracking-[0.2em] text-white/60">
             {loteamentoLabel}
-          </h3>
+          </h2>
           <select
+            aria-label={loteamentoLabel}
             value={query.loteamento ?? ""}
             onChange={(e) => navigate({ loteamento: e.target.value })}
             className={`mt-3 ${inputClass} [&>option]:text-navy`}
@@ -197,9 +198,9 @@ export function FiltrosImoveis({
         }}
       >
         <div className="mt-6 border-t border-white/10 pt-5">
-          <h3 className="text-[0.875rem] font-semibold uppercase tracking-[0.2em] text-white/60">
+          <h2 className="text-[0.875rem] font-semibold uppercase tracking-[0.2em] text-white/60">
             Faixa de preço (R$)
-          </h3>
+          </h2>
           <div className="mt-3 grid grid-cols-2 gap-2">
             <input
               type="number"
@@ -232,9 +233,9 @@ export function FiltrosImoveis({
 
         {opcoes.areaRange !== undefined && (
           <div className="mt-6 border-t border-white/10 pt-5">
-            <h3 className="text-[0.875rem] font-semibold uppercase tracking-[0.2em] text-white/60">
+            <h2 className="text-[0.875rem] font-semibold uppercase tracking-[0.2em] text-white/60">
               Área (m²)
-            </h3>
+            </h2>
             <div className="mt-3 grid grid-cols-2 gap-2">
               <input
                 type="number"

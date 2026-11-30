@@ -21,12 +21,12 @@ export function Header() {
           <Image
             src="/logo-recorte.png"
             alt="Avanz Imóveis"
-            width={1732}
-            height={568}
+            // Display size, not the file size: next/image picks the srcset from it.
+            width={110}
+            height={36}
             priority
             className="h-7 w-auto brightness-0 invert sm:h-9"
           />
-          <span className="sr-only">Avanz Imóveis</span>
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">

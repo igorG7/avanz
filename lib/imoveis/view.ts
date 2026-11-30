@@ -143,7 +143,8 @@ export function partnerUnitToCard(u: PartnerUnit): ImovelCardVM {
     key: partnerKey(u),
     href: partnerHref(u.developmentCode, u.id),
     foto: [...u.photos].sort((a, b) => a.order - b.order)[0]?.url,
-    alt: local ? `${titleCase(u.title)}, ${local}` : titleCase(u.title),
+    // The partner title already carries the development name, which `local` repeats.
+    alt: [loteQuadra.replace(" · ", ", ") || titleCase(u.title), local].filter(Boolean).join(", "),
     badge: "Parceiro",
     eyebrow: local ? `Lote · ${local}` : "Lote",
     titulo: loteQuadra || titleCase(u.title),
