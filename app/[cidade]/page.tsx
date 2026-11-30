@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { VoltarHero } from "@/components/shared/VoltarHero";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -91,12 +92,13 @@ export default async function CidadePage({
         <section className="relative isolate overflow-hidden bg-navy text-white">
           {c.capa && <CapaDeFundo src={c.capa} />}
           <div className="container-content py-16 sm:py-20">
-            <nav aria-label="Trilha" className="flex min-w-0 gap-1 whitespace-nowrap text-xs text-white/60">
+            <VoltarHero href="/" label="Voltar para o início" />
+            <nav aria-label="Trilha" className="hidden min-w-0 gap-1 whitespace-nowrap text-xs text-white/60 sm:flex">
               <Link href="/" className="shrink-0 hover:text-white">Início</Link>
               <span aria-hidden className="shrink-0">›</span>
               <span className="min-w-0 truncate text-white/80">Lotes em {c.nome}</span>
             </nav>
-            <h1 className="mt-8 max-w-3xl font-display text-4xl font-bold leading-[1.08] text-white sm:text-5xl">
+            <h1 className="mt-8 max-w-3xl text-balance font-display text-4xl font-bold leading-[1.08] text-white sm:text-5xl">
               Lotes em {c.nome}
             </h1>
             {c.resumo && (
@@ -104,7 +106,7 @@ export default async function CidadePage({
                 {c.resumo}
               </p>
             )}
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-col gap-3 whitespace-nowrap sm:flex-row sm:flex-wrap">
               <a href="#empreendimentos" className="btn-primary">
                 Ver empreendimentos
                 <Icon name="arrow-right" size={18} />
@@ -160,16 +162,11 @@ export default async function CidadePage({
                     )}
                     <div className="flex flex-1 flex-col p-6">
                     <h3 className="font-display text-xl font-semibold text-navy">{emp.nome}</h3>
+                    {/* Only the lot count: size and price repeat the text below and the comparison table. */}
                     <p className="mt-2 text-sm text-muted">
-                      {[
-                        resumo.metragem,
-                        resumo.aPartirDe && `a partir de ${resumo.aPartirDe}`,
-                        resumo.quantidade
-                          ? `${resumo.quantidade} ${resumo.quantidade === 1 ? "lote" : "lotes"}`
-                          : "lotes sob consulta",
-                      ]
-                        .filter(Boolean)
-                        .join(" · ")}
+                      {resumo.quantidade
+                        ? `${resumo.quantidade} ${resumo.quantidade === 1 ? "lote disponível" : "lotes disponíveis"}`
+                        : "Lotes sob consulta"}
                     </p>
                     {emp.beneficio && (
                       <p className="mt-3 text-sm leading-relaxed text-ink">{emp.beneficio}</p>

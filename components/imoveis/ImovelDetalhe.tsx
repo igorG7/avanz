@@ -105,18 +105,22 @@ export function ImovelDetalhe({
           <div className="container-content pt-10 sm:pt-12">
             <Link
               href={voltarHref}
-              className="inline-flex items-center gap-2 rounded-pill border border-line bg-white px-4 py-2 text-sm font-semibold text-navy shadow-card transition hover:border-orange/40 hover:text-orange-deep"
+              // Back link, not a call to action: it stays compact and on one line.
+              className="inline-flex max-w-full items-center gap-2 whitespace-nowrap rounded-pill border border-line bg-white px-4 py-2 text-sm font-semibold text-navy shadow-card transition hover:border-orange/40 hover:text-orange-deep"
             >
-              <span aria-hidden className="rotate-180">
+              <span aria-hidden className="shrink-0 rotate-180">
                 <Icon name="arrow-right" size={14} />
               </span>
-              {voltarLabel}
+              {/* The partner label does not fit a 320px phone; the link keeps its tab and filters. */}
+              <span className="min-w-0 truncate sm:hidden">Voltar para os imóveis</span>
+              <span className="hidden min-w-0 truncate sm:inline">{voltarLabel}</span>
             </Link>
 
             <nav
               aria-label="Caminho"
-              // One line only: the last segment truncates with "…" instead of wrapping.
-              className="mt-6 flex min-w-0 items-center gap-x-1.5 whitespace-nowrap text-sm text-muted"
+              // Hidden on phones, where the back link above is enough; from sm up it is
+              // one line and the last segment truncates with "…".
+              className="mt-6 hidden min-w-0 items-center gap-x-1.5 whitespace-nowrap text-sm text-muted sm:flex"
             >
               <Link href="/" className="shrink-0 hover:text-navy">
                 Início

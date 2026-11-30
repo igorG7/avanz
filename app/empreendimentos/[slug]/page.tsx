@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { VoltarHero } from "@/components/shared/VoltarHero";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -55,6 +56,9 @@ export async function generateMetadata({
   };
 }
 
+/** Lots shown on the page; the button opens the filtered vitrine with all of them. */
+const LOTES_NA_PAGINA = 6;
+
 export default async function EmpreendimentoPage({
   params,
 }: {
@@ -83,7 +87,12 @@ export default async function EmpreendimentoPage({
         <section className="relative isolate overflow-hidden bg-navy text-white">
           {emp.capa && <CapaDeFundo src={emp.capa} />}
           <div className="container-content py-16 sm:py-20">
-            <nav aria-label="Trilha" className="flex min-w-0 gap-1 whitespace-nowrap text-xs text-white/60">
+            {cidade ? (
+              <VoltarHero href={cidadePath(cidade)} label={`Voltar para ${cidade.nome}`} />
+            ) : (
+              <VoltarHero href="/imoveis" label="Voltar para os imóveis" />
+            )}
+            <nav aria-label="Trilha" className="hidden min-w-0 gap-1 whitespace-nowrap text-xs text-white/60 sm:flex">
               <Link href="/" className="shrink-0 hover:text-white">Início</Link>
               <span aria-hidden className="shrink-0">›</span>
               {cidade ? (
@@ -99,7 +108,7 @@ export default async function EmpreendimentoPage({
             <span className="eyebrow mt-8 block !text-orange-bright">
               {emp.cidade} · MG
             </span>
-            <h1 className="mt-3 max-w-3xl font-display text-4xl font-bold leading-[1.08] text-white sm:text-5xl">
+            <h1 className="mt-3 max-w-3xl text-balance font-display text-4xl font-bold leading-[1.08] text-white sm:text-5xl">
               Lotes no {emp.nome}, em {emp.cidade}
             </h1>
             {emp.beneficio && (
@@ -107,15 +116,17 @@ export default async function EmpreendimentoPage({
                 {emp.beneficio}
               </p>
             )}
-            <div className="mt-8 flex flex-wrap gap-3">
+            {/* Phones stack full-width buttons; the long label is shortened there so it fits one line. */}
+            <div className="mt-8 flex flex-col gap-3 whitespace-nowrap sm:flex-row sm:flex-wrap">
               <a
                 href={buildWhatsAppLink(msg)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary"
+                className="btn-primary max-[399px]:px-5"
               >
-                <Icon name="whatsapp" size={18} />
-                Consultar disponibilidade e condições
+                <Icon name="whatsapp" size={18} className="shrink-0" />
+                <span className="sm:hidden">Consultar disponibilidade</span>
+                <span className="hidden sm:inline">Consultar disponibilidade e condições</span>
               </a>
               <a href="#lotes" className="btn-ghost-light">
                 Ver lotes
@@ -133,8 +144,8 @@ export default async function EmpreendimentoPage({
                     <dt className="text-xs uppercase tracking-widest text-white/60">
                       {r.rotulo}
                     </dt>
-                    <dd className="mt-1 font-display text-lg font-semibold">
-                      {r.valor}
+                    <dd className="mt-1 text-pretty font-display text-lg font-semibold">
+                      {r.valor.replace(/R\$ /g, "R$ ")}
                     </dd>
                   </div>
                 ))}
@@ -145,12 +156,20 @@ export default async function EmpreendimentoPage({
 
         {/* 02 · Lotes disponíveis */}
         <div id="lotes">
+          {/* A short preview here; the filtered vitrine shows every lot with sorting and filters. */}
           <ImoveisGrid
-            imoveis={lotes.map(propertyToCard)}
+            imoveis={lotes.slice(0, LOTES_NA_PAGINA).map(propertyToCard)}
             eyebrow="Lotes disponíveis"
             title={`Lotes no ${emp.nome}`}
             intro="Disponibilidade e condições confirmadas pelo consultor no atendimento."
             showLink={false}
+            verTodos={{
+              href: `/imoveis?${new URLSearchParams({ tipo: "lote", loteamento: emp.development })}`,
+              label:
+                lotes.length > LOTES_NA_PAGINA
+                  ? `Ver todos os ${lotes.length} lotes`
+                  : "Ver todos os lotes",
+            }}
           />
         </div>
 
@@ -276,7 +295,10 @@ export default async function EmpreendimentoPage({
                       .map(([rotulo, valor]) => (
                         <div key={rotulo} className="flex justify-between gap-4 py-3">
                           <dt className="text-muted">{rotulo}</dt>
-                          <dd className="font-semibold text-navy">{valor}</dd>
+                          {/* "R$" never splits from its number; balance avoids a lone word. */}
+                          <dd className="text-balance text-right font-semibold text-navy">
+                            {valor?.replace(/R\$ /g, "R$ ")}
+                          </dd>
                         </div>
                       ))}
                   </dl>

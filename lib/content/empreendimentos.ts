@@ -58,7 +58,7 @@ export const empreendimentos: Empreendimento[] = [
     cidade: "Mateus Leme",
     cidadeSlug: "mateus-leme",
     development: "Estrela do Sul",
-    publicado: false,
+    publicado: true,
     // Escritura e registro confirmados pelo Igor em 27/11/2026.
     escrituraERegistro: true,
     // Conteúdo tirado da landing estrela-do-sul.avanzimoveis.com.br e confirmado
@@ -178,7 +178,7 @@ export const empreendimentos: Empreendimento[] = [
     cidade: "Mateus Leme",
     cidadeSlug: "mateus-leme",
     development: "Santa Clara",
-    publicado: false,
+    publicado: true,
     // "Escritura e registro em ordem", da landing; citado na página da cidade (Igor, 27/11/2026).
     escrituraERegistro: true,
     // Conteúdo tirado da landing santa-clara (igorG7/avanz-imoveis) e confirmado
