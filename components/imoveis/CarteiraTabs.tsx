@@ -21,7 +21,9 @@ export function CarteiraTabs({ atual }: { atual: Carteira }) {
     <div
       role="tablist"
       aria-label="Carteira de imóveis"
-      className="inline-flex flex-wrap gap-1 rounded-pill border border-line bg-white p-1 shadow-card"
+      // On phones the two tabs share the row (one column each) instead of wrapping,
+      // which broke the pill shape; from sm up they sit inline as a pill.
+      className="grid w-full grid-cols-2 gap-1 rounded-card border border-line bg-white p-1 shadow-card sm:inline-flex sm:w-auto sm:rounded-pill"
     >
       {TABS.map((tab) => {
         const active = tab.value === atual;
@@ -35,7 +37,7 @@ export function CarteiraTabs({ atual }: { atual: Carteira }) {
                 ? "/imoveis"
                 : `/imoveis?carteira=${tab.value}`
             }
-            className={`rounded-pill px-5 py-2.5 text-sm font-semibold transition ${
+            className={`flex flex-col items-center rounded-[10px] px-3 py-2.5 text-center text-sm font-semibold transition sm:block sm:rounded-pill sm:px-5 sm:text-left ${
               active
                 ? "bg-navy text-white"
                 : "text-muted hover:bg-offwhite hover:text-navy"
@@ -43,7 +45,7 @@ export function CarteiraTabs({ atual }: { atual: Carteira }) {
           >
             {tab.label}
             <span
-              className={`ml-2 text-[11px] font-medium ${
+              className={`text-[11px] font-medium sm:ml-2 ${
                 active ? "text-white/60" : "text-muted/60"
               }`}
             >
