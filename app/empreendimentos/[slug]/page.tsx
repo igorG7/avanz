@@ -89,7 +89,7 @@ export default async function EmpreendimentoPage({
             ) : (
               <VoltarHero href="/imoveis" label="Voltar para os imóveis" />
             )}
-            <nav aria-label="Trilha" className="flex min-w-0 gap-1 whitespace-nowrap text-xs text-white/60">
+            <nav aria-label="Trilha" className="hidden min-w-0 gap-1 whitespace-nowrap text-xs text-white/60 sm:flex">
               <Link href="/" className="shrink-0 hover:text-white">Início</Link>
               <span aria-hidden className="shrink-0">›</span>
               {cidade ? (

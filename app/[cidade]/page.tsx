@@ -93,7 +93,7 @@ export default async function CidadePage({
           {c.capa && <CapaDeFundo src={c.capa} />}
           <div className="container-content py-16 sm:py-20">
             <VoltarHero href="/" label="Voltar para o início" />
-            <nav aria-label="Trilha" className="flex min-w-0 gap-1 whitespace-nowrap text-xs text-white/60">
+            <nav aria-label="Trilha" className="hidden min-w-0 gap-1 whitespace-nowrap text-xs text-white/60 sm:flex">
               <Link href="/" className="shrink-0 hover:text-white">Início</Link>
               <span aria-hidden className="shrink-0">›</span>
               <span className="min-w-0 truncate text-white/80">Lotes em {c.nome}</span>
