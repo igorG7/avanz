@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { VoltarHero } from "@/components/shared/VoltarHero";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -91,6 +92,7 @@ export default async function CidadePage({
         <section className="relative isolate overflow-hidden bg-navy text-white">
           {c.capa && <CapaDeFundo src={c.capa} />}
           <div className="container-content py-16 sm:py-20">
+            <VoltarHero href="/" label="Voltar para o início" />
             <nav aria-label="Trilha" className="flex min-w-0 gap-1 whitespace-nowrap text-xs text-white/60">
               <Link href="/" className="shrink-0 hover:text-white">Início</Link>
               <span aria-hidden className="shrink-0">›</span>
