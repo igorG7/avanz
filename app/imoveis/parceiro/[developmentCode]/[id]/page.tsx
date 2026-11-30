@@ -93,9 +93,9 @@ export default async function ParceiroPage({
   const bairro = titleCase(unidade.district);
   const local = localizacaoParceiro(unidade);
   const titulo = titleCase(unidade.title);
-  const fotos = [...unidade.photos]
-    .sort((a, b) => a.order - b.order)
-    .map((f) => f.url);
+  const ordenadas = [...unidade.photos].sort((a, b) => a.order - b.order);
+  const fotos = ordenadas.map((f) => f.url);
+  const legendas = ordenadas.map((f) => f.caption);
 
   const vizinhos = await listPartnerUnits({
     developmentCode: unidade.developmentCode,
@@ -128,6 +128,7 @@ export default async function ParceiroPage({
       badge="Parceiro"
       ficha={buildFichaParceiro(unidade)}
       fotos={fotos}
+      legendas={legendas}
       aviso={aviso(typeof unidade.area === "number")}
       descricaoCurta={local ? `lote em ${local}` : "lote"}
       url={absoluteUrl(partnerHref(unidade.developmentCode, unidade.id))}

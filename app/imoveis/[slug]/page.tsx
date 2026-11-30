@@ -70,9 +70,11 @@ export default async function ImovelPage({
 
   const imovel = res.data;
   const tipo = TIPO_LABEL[imovel.type] ?? imovel.type;
-  const fotos = [...(imovel.photos ?? [])]
-    .sort((a, b) => Number(b.cover) - Number(a.cover) || a.order - b.order)
-    .map((f) => f.url);
+  const ordenadas = [...(imovel.photos ?? [])].sort(
+    (a, b) => Number(b.cover) - Number(a.cover) || a.order - b.order,
+  );
+  const fotos = ordenadas.map((f) => f.url);
+  const legendas = ordenadas.map((f) => f.caption);
 
   // O estado da vitrine segue junto nos similares, para a volta continuar valendo.
   const similares = (await carregarSimilares(imovel)).map((card) => ({
@@ -107,6 +109,7 @@ export default async function ImovelPage({
       descricao={imovel.description}
       ficha={buildFichaTecnica(imovel)}
       fotos={fotos}
+      legendas={legendas}
       descricaoCurta={`${tipo.toLowerCase()} em ${imovel.district}, ${imovel.city}`}
       url={absoluteUrl(`/imoveis/${imovel.slug}`)}
       similares={similares}

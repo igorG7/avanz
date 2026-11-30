@@ -46,6 +46,8 @@ export type ImovelDetalheProps = {
   descricao?: string;
   ficha: Caracteristica[];
   fotos: string[];
+  /** Captions in the same order as `fotos`, used in each photo's alt text. */
+  legendas?: (string | undefined)[];
   /** Nota de origem — usada para deixar claro quando o imóvel é da carteira parceira. */
   aviso?: string;
   /** Como o imóvel é descrito nas mensagens de WhatsApp. */
@@ -75,6 +77,7 @@ export function ImovelDetalhe({
   descricao,
   ficha,
   fotos,
+  legendas,
   aviso,
   descricaoCurta,
   url,
@@ -154,7 +157,13 @@ export function ImovelDetalhe({
           <div className="container-content grid gap-10 pt-10 lg:grid-cols-[1.4fr_1fr]">
             <div>
               {fotos.length > 0 ? (
-                <Galeria fotos={fotos} alt={titulo} badge={badge} />
+                <Galeria
+                  fotos={fotos}
+                  // Alt names the place too, so a photo still makes sense out of context.
+                  alt={titulo.toLowerCase().includes(cidade.toLowerCase()) ? titulo : `${titulo}, ${cidade}`}
+                  legendas={legendas}
+                  badge={badge}
+                />
               ) : (
                 <div className="flex aspect-[16/10] items-center justify-center rounded-card border border-line bg-white text-navy/25">
                   <Icon name="map" size={48} />

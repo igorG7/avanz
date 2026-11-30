@@ -263,7 +263,7 @@ export default async function EmpreendimentoPage({
               <h2 className="section-title mt-3">O {emp.nome} por dentro</h2>
               {emp.video && (
                 <div className="mt-10">
-                  <LazyVideo {...emp.video} />
+                  <LazyVideo {...emp.video} descricao={`Vídeo aéreo do loteamento ${emp.nome}, em ${emp.cidade}`} />
                 </div>
               )}
               <div className={`${emp.video ? "mt-4" : "mt-10"} grid gap-4 sm:grid-cols-2`}>
