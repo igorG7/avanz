@@ -33,6 +33,11 @@ export async function Cidades() {
       <div className="container-content py-16">
         <span className="eyebrow">Onde atuamos</span>
         <h2 className="section-title mt-3">Escolha a cidade</h2>
+        <p className="mt-3 max-w-2xl text-muted">
+          Cada cidade tem uma página com os loteamentos atendidos pela Avanz, os lotes
+          disponíveis e o que a região oferece, do acesso a Belo Horizonte aos serviços
+          do dia a dia.
+        </p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {itens.map(({ cidade, empreendimentos, aPartirDe }) => (
             <Link
