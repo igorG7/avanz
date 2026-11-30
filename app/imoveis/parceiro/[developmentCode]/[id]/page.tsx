@@ -61,6 +61,9 @@ export async function generateMetadata({
     alternates: {
       canonical: partnerHref(unidade.developmentCode, unidade.id),
     },
+    // Hundreds of near-identical, short-lived partner pages would compete with the
+    // development and city pages; search traffic should land on those instead.
+    robots: { index: false, follow: true },
     openGraph: capa ? { images: [{ url: capa }] } : undefined,
   };
 }

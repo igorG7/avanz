@@ -8,8 +8,8 @@ import { absoluteUrl } from "@/lib/site";
 const PAGE_SIZE = 50;
 const MAX_PAGES = 20;
 
-// Unidades do parceiro ficam de fora até decidirmos se elas seguem indexáveis
-// ou se passam a apontar para a página do empreendimento.
+// Unidades do parceiro ficam de fora: a ficha delas tem noindex (decisão do
+// Igor, 30/11/2026), e a busca deve chegar pela página do empreendimento.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const fixas: MetadataRoute.Sitemap = [
     { url: absoluteUrl("/"), changeFrequency: "weekly", priority: 1 },
