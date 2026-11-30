@@ -38,7 +38,8 @@ export function ImovelCard({
         )}
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <span className="text-sm font-semibold uppercase tracking-widest text-orange-deep">
+        {/* 14px on purpose: uppercase reads well smaller, and the card stays compact. */}
+        <span className="text-[0.875rem] font-semibold uppercase leading-5 tracking-widest text-orange-deep">
           {imovel.eyebrow}
         </span>
         <h3 className="mt-2 font-display text-lg font-semibold text-navy">
