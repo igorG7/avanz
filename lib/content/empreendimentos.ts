@@ -84,10 +84,9 @@ export const empreendimentos: Empreendimento[] = [
         },
       ],
     },
-    // Água: sem informação em 23/11/2026; entra só se já estiver encanada,
-    // com o ícone "droplet".
     infraestrutura: [
       { texto: "Ruas calçadas", icone: "road" },
+      { texto: "Rede de água instalada", icone: "droplet" },
       { texto: "Energia Cemig", icone: "bolt" },
       { texto: "Internet por fibra óptica", icone: "wifi" },
     ],
@@ -208,11 +207,12 @@ export const empreendimentos: Empreendimento[] = [
       ],
     },
     infraestrutura: [
+      { texto: "Ruas asfaltadas", icone: "road" },
       { texto: "Água Copasa", icone: "droplet" },
       { texto: "Energia Cemig", icone: "bolt" },
       { texto: "Internet por fibra óptica", icone: "wifi" },
       { texto: "Posto de saúde e CRAS na região", icone: "shield" },
-      { texto: "Rede de esgoto em implantação", icone: "check" },
+      { texto: "Rede de esgoto instalada", icone: "check" },
       { texto: "Creche e escola em construção no bairro", icone: "building" },
     ],
     // Os lotes à venda hoje são de uma quadra com desnível: leve declive na rua
