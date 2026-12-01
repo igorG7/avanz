@@ -117,8 +117,9 @@ export const cidades: Cidade[] = [
         texto: "Paraopeba fica a cerca de 3 km, 8 minutos de carro. Pela BR-040, são cerca de 34 km até Sete Lagoas, 72 km até Ribeirão das Neves e 100 km até Belo Horizonte.",
       },
       {
+        // Sem citar bairro: a fibra chega também ao Estrela Dalva, longe do centro (Igor, 01/12/2026).
         titulo: "Infraestrutura urbana",
-        texto: "Caetanópolis tem ruas pavimentadas, atendimento por transporte intermunicipal, energia da Cemig e internet por fibra óptica na área central.",
+        texto: "Caetanópolis tem ruas pavimentadas, atendimento por transporte intermunicipal, energia da Cemig e internet por fibra óptica.",
       },
       {
         titulo: "Comércio e compras",
