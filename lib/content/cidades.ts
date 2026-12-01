@@ -135,7 +135,10 @@ export const cidades: Cidade[] = [
         texto: "A cidade vizinha complementa o comércio de Caetanópolis com supermercados de maior porte, atacarejo e mais opções de lojas e serviços. Paraopeba também abriga uma Floresta Nacional no Cerrado.",
       },
       {
-        // Censo de 2022: https://www.ibge.gov.br/cidades-e-estados/mg/caetanopolis.html
+        // IBGE, Censo 2022 (API de agregados, código 3109907, consultada em 01/12/2026):
+        // tabela 4709, população 11.435; tabela 6804, 78,75% dos domicílios na rede geral
+        // de água; tabela 6805, 70,25% na rede geral de esgoto ou pluvial. O texto afirma
+        // só que as redes existem, como no Estrela Dalva (Igor, 01/12/2026).
         titulo: "População e saneamento",
         texto: "Caetanópolis tinha 11.435 habitantes no Censo de 2022. A cidade conta com redes de abastecimento de água e de esgotamento sanitário.",
       },
