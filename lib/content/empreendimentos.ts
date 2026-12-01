@@ -315,7 +315,8 @@ export const empreendimentos: Empreendimento[] = [
       { texto: "Internet por fibra óptica", icone: "wifi" },
     ],
     terreno: [
-      { texto: "Lotes praticamente planos, em declive muito leve", icone: "mountain" },
+      // Alguns lotes são em aclive (Igor, 01/12/2026).
+      { texto: "Lotes praticamente planos, em declive muito leve e alguns em aclive", icone: "mountain" },
       { texto: "Parte dos lotes cercada e limpa", icone: "check" },
       { texto: "Loteamento aberto, sem condomínio", icone: "map" },
       // A cachoeira que aparece no mapa com esse nome (Igor, 01/12/2026); sem tempo
