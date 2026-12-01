@@ -343,8 +343,9 @@ export const empreendimentos: Empreendimento[] = [
       mp4: "/videos/empreendimentos/estrela-dalva/video.mp4",
       poster: "/images/empreendimentos/estrela-dalva/video-poster.webp",
     },
-    // Só a parcela: a entrada não foi informada. Valor confirmado pelo Igor em 01/12/2026.
+    // Entrada em até 10x e parcela confirmadas pelo Igor em 01/12/2026.
     condicoes: {
+      entrada: "Em até 10x",
       parcelas: "A partir de R$ 580",
       validoEm: "01/12/2026",
     },
