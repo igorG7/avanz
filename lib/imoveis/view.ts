@@ -31,7 +31,8 @@ export const TOPOGRAFIA_LABEL: Record<Topography, string> = {
 export function topografiaLabel(t?: string): string | undefined {
   const valor = t?.trim();
   if (!valor) return undefined;
-  return TOPOGRAFIA_LABEL[valor as Topography] ?? valor;
+  // hasOwn: free text such as "constructor" must not hit Object.prototype.
+  return Object.hasOwn(TOPOGRAFIA_LABEL, valor) ? TOPOGRAFIA_LABEL[valor as Topography] : valor;
 }
 
 const precoFmt = new Intl.NumberFormat("pt-BR", {
