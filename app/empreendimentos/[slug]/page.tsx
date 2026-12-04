@@ -267,11 +267,18 @@ export default async function EmpreendimentoPage({
                 </div>
               )}
               <div className={`${emp.video ? "mt-4" : "mt-10"} grid gap-4 sm:grid-cols-2`}>
-                {emp.fotos?.map((f) => (
-                  <div key={f.src} className="relative aspect-[16/10] overflow-hidden rounded-card">
-                    <Image src={f.src} alt={f.alt} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
-                  </div>
-                ))}
+                {emp.fotos?.map((f, i, todas) => {
+                  // With an odd count the last photo spans both columns instead of sitting alone.
+                  const largura = todas.length % 2 === 1 && i === todas.length - 1;
+                  return (
+                    <div
+                      key={f.src}
+                      className={`relative overflow-hidden rounded-card ${largura ? "aspect-[16/10] sm:col-span-2 sm:aspect-[21/9]" : "aspect-[16/10]"}`}
+                    >
+                      <Image src={f.src} alt={f.alt} fill sizes={largura ? "100vw" : "(min-width: 640px) 50vw, 100vw"} className="object-cover" />
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </section>

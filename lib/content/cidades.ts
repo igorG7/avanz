@@ -96,6 +96,68 @@ export const cidades: Cidade[] = [
       },
     ],
   },
+  {
+    slug: "caetanopolis",
+    nome: "Caetanópolis",
+    publicado: false,
+    resumo:
+      "Cidade mineira com comércio de bairro, acesso pela BR-040 e a cerca de 8 minutos de carro de Paraopeba.",
+    // Referência sem trânsito. O Maps deu 2h02 em 01/12/2026, com chuva e trânsito;
+    // o levantamento do Igor e o trecho até Ribeirão das Neves apontam cerca de 1h30.
+    tempoAteBH: "Cerca de 1h30 de carro",
+    descricaoMeta:
+      "Conheça Caetanópolis, em Minas Gerais. Veja como é a infraestrutura da cidade, o comércio local e os acessos a Paraopeba e Sete Lagoas pela BR-040.",
+    mapa: "Caetanópolis MG",
+    sobre: [
+      {
+        // Rotas do Google Maps enviadas pelo Igor em 01/12/2026, de centro a centro:
+        // Paraopeba 3,1 km/8 min; Sete Lagoas 33,5 km/37 min; Ribeirão das Neves
+        // 72 km/1h10; Belo Horizonte 99,6 km (2h02 com chuva e trânsito).
+        titulo: "Acessos pela BR-040",
+        texto: "Paraopeba fica a cerca de 3 km, 8 minutos de carro. Pela BR-040, são cerca de 34 km até Sete Lagoas, 72 km até Ribeirão das Neves e 100 km até Belo Horizonte.",
+      },
+      {
+        // Sem citar bairro: a fibra chega também ao Estrela Dalva, longe do centro (Igor, 01/12/2026).
+        titulo: "Infraestrutura urbana",
+        texto: "Caetanópolis tem ruas pavimentadas, atendimento por transporte intermunicipal, energia da Cemig e internet por fibra óptica.",
+      },
+      {
+        titulo: "Comércio e compras",
+        texto: "Supermercados locais, padarias, açougues, farmácias e lojas de materiais de construção atendem às compras do dia a dia. O comércio se concentra no Centro e no bairro Nossa Senhora das Graças.",
+      },
+      {
+        // Unidades locais registradas no CNES e na Secretaria de Estado de Saúde de Minas Gerais.
+        titulo: "Saúde",
+        texto: "A cidade conta com o Hospital Dr. Pacífico Mascarenhas, o Centro de Saúde Dona Elisa Cardoso, um CAPS e uma clínica municipal de fisioterapia. Sete Lagoas é a referência regional para atendimentos de maior complexidade.",
+      },
+      {
+        titulo: "Paraopeba a poucos minutos",
+        texto: "A cidade vizinha complementa o comércio de Caetanópolis com supermercados de maior porte, atacarejo e mais opções de lojas e serviços. Paraopeba também abriga uma Floresta Nacional no Cerrado.",
+      },
+      {
+        // IBGE, Censo 2022 (API de agregados, código 3109907, consultada em 01/12/2026):
+        // tabela 4709, população 11.435; tabela 6804, 78,75% dos domicílios na rede geral
+        // de água; tabela 6805, 70,25% na rede geral de esgoto ou pluvial. O texto afirma
+        // só que as redes existem, como no Estrela Dalva (Igor, 01/12/2026).
+        titulo: "População e saneamento",
+        texto: "Caetanópolis tinha 11.435 habitantes no Censo de 2022. A cidade conta com redes de abastecimento de água e de esgotamento sanitário.",
+      },
+    ],
+    faq: [
+      {
+        q: "Quanto tempo leva de Caetanópolis até Belo Horizonte?",
+        a: "São cerca de 100 km pela BR-040. Sem trânsito, a viagem leva cerca de 1h30 de carro; com chuva ou trânsito intenso, pode passar de 2 horas.",
+      },
+      {
+        q: "Onde fazer compras em Caetanópolis?",
+        a: "Os supermercados, padarias e farmácias locais atendem às compras do dia a dia, principalmente no Centro e em Nossa Senhora das Graças. Para compras maiores, Paraopeba fica a cerca de 8 minutos de carro e tem supermercados de maior porte e atacarejo.",
+      },
+      {
+        q: "Caetanópolis tem hospital?",
+        a: "Sim. A cidade conta com o Hospital Dr. Pacífico Mascarenhas. Sete Lagoas, a cerca de 34 km, é a referência regional para atendimentos de maior complexidade.",
+      },
+    ],
+  },
 ];
 
 export function cidadePath(c: Cidade): string {

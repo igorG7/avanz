@@ -291,6 +291,91 @@ export const empreendimentos: Empreendimento[] = [
       },
     ],
   },
+  {
+    slug: "estrela-dalva",
+    nome: "Estrela Dalva",
+    cidade: "Caetanópolis",
+    cidadeSlug: "caetanopolis",
+    development: "Estrela Dalva",
+    publicado: false,
+    // "Escritura e registro em nome da loteadora", da landing estrela-dalva (igorG7/avanz-imoveis).
+    escrituraERegistro: true,
+    // Conteúdo da landing estrela-dalva, confirmado com o Igor em 01/12/2026. Ficaram
+    // de fora: escassez ("poucas unidades", "saindo rápido"), os depoimentos sem
+    // origem, "valorização", "segurança superior à média" e o prazo do contrato.
+    // Sem `localizacao`: o loteamento fica longe do ponto marcado na landing e ainda
+    // não foi localizado no mapa; entra quando houver a rota a partir dele.
+    beneficio:
+      "Lotes de 360 m² em Caetanópolis, com água, energia e internet por fibra óptica.",
+    capa: "/images/empreendimentos/estrela-dalva/estrela-dalva-6.webp",
+    // Ruas de cascalho e nem todas cobertas: ruas ficam fora da lista (Igor, 01/12/2026).
+    infraestrutura: [
+      { texto: "Água Copasa", icone: "droplet" },
+      { texto: "Energia Cemig", icone: "bolt" },
+      { texto: "Internet por fibra óptica", icone: "wifi" },
+    ],
+    terreno: [
+      // Alguns lotes são em aclive (Igor, 01/12/2026).
+      { texto: "Lotes praticamente planos, em declive muito leve e alguns em aclive", icone: "mountain" },
+      { texto: "Parte dos lotes cercada e limpa", icone: "check" },
+      { texto: "Loteamento aberto, sem condomínio", icone: "map" },
+      // A cachoeira que aparece no mapa com esse nome (Igor, 01/12/2026); sem tempo
+      // de percurso até o loteamento ser localizado.
+      { texto: "Próximo à Cachoeira Estrela Dalva", icone: "leaf" },
+    ],
+    // Só fotos sem o logo aplicado. De fora: a 5 (placa de "vendo" com telefone de
+    // terceiro), as 1 a 4 (logo da Avanz na imagem) e as verticais 9 a 11.
+    fotos: [
+      {
+        src: "/images/empreendimentos/estrela-dalva/estrela-dalva-12.webp",
+        alt: "Lote limpo do Estrela Dalva, com árvore e vegetação nativa ao redor",
+      },
+      {
+        src: "/images/empreendimentos/estrela-dalva/estrela-dalva-7.webp",
+        alt: "Lote do Estrela Dalva com vegetação baixa e casas vizinhas ao fundo",
+      },
+      {
+        src: "/images/empreendimentos/estrela-dalva/estrela-dalva-8.webp",
+        alt: "Lote do Estrela Dalva entre árvores, com o muro da casa vizinha",
+      },
+    ],
+    video: {
+      mp4: "/videos/empreendimentos/estrela-dalva/video.mp4",
+      poster: "/images/empreendimentos/estrela-dalva/video-poster.webp",
+    },
+    // Entrada em até 10x e parcela confirmadas pelo Igor em 01/12/2026.
+    condicoes: {
+      entrada: "Em até 10x",
+      parcelas: "A partir de R$ 580",
+      validoEm: "01/12/2026",
+    },
+    faq: [
+      {
+        q: "Preciso de aprovação do banco para comprar?",
+        a: "Não. O pagamento é feito direto com a loteadora, sem análise de banco. A aprovação bancária só é necessária em compras pelo Minha Casa, Minha Vida.",
+      },
+      {
+        q: "Posso usar FGTS na compra do lote?",
+        a: "Como o pagamento é feito direto com a loteadora, o FGTS não entra na compra do lote. Depois de quitar o lote, o FGTS pode ser usado na construção, junto com financiamento bancário. O consultor explica o seu caso.",
+      },
+      {
+        q: "Quando a escritura sai no meu nome?",
+        a: "Durante o pagamento, você assina um contrato particular de compra e venda. A escritura é transferida para o seu nome após a quitação total do lote.",
+      },
+      {
+        q: "Tem taxa de condomínio?",
+        a: "Não. O Estrela Dalva é um loteamento aberto, sem mensalidade de condomínio. O IPTU é cobrado pela Prefeitura de Caetanópolis conforme o tamanho do lote.",
+      },
+      {
+        q: "Posso começar a construir logo após a compra?",
+        a: "Sim. Depois de assinar o contrato, você já pode começar a obra.",
+      },
+      {
+        q: "Como funciona a visita?",
+        a: "Agendamos pelo WhatsApp. Um consultor acompanha você até o lote, mostra a infraestrutura e a vizinhança e tira dúvidas no local, sem compromisso de compra.",
+      },
+    ],
+  },
 ];
 
 export function getEmpreendimento(slug: string): Empreendimento | undefined {
