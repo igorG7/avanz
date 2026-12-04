@@ -27,6 +27,14 @@ export const TOPOGRAFIA_LABEL: Record<Topography, string> = {
   irregular: "Irregular",
 };
 
+/** Fixed options get their label; free text from the panel is shown as typed. */
+export function topografiaLabel(t?: string): string | undefined {
+  const valor = t?.trim();
+  if (!valor) return undefined;
+  // hasOwn: free text such as "constructor" must not hit Object.prototype.
+  return Object.hasOwn(TOPOGRAFIA_LABEL, valor) ? TOPOGRAFIA_LABEL[valor as Topography] : valor;
+}
+
 const precoFmt = new Intl.NumberFormat("pt-BR", {
   style: "currency",
   currency: "BRL",
@@ -100,7 +108,7 @@ export type ImovelCardVM = {
 
 export function propertyToCard(p: Property): ImovelCardVM {
   const tipo = TIPO_LABEL[p.type] ?? p.type;
-  const meta = [formatArea(p.area), p.topography && TOPOGRAFIA_LABEL[p.topography]]
+  const meta = [formatArea(p.area), topografiaLabel(p.topography)]
     .filter(Boolean)
     .join(" · ");
 
@@ -169,6 +177,20 @@ const texto = (v: unknown) =>
 const lista = (v: unknown) =>
   Array.isArray(v) && v.length > 0 ? v.join(" · ") : undefined;
 const inteiro = (v: unknown) => (typeof v === "number" ? String(v) : undefined);
+
+/**
+ * Custom lot outline from the panel: each side goes from one point to the next.
+ * A named side shows its name ("Frente"); otherwise the points ("A-B").
+ */
+const lados = (v: unknown) => {
+  if (!Array.isArray(v) || v.length === 0) return undefined;
+  const partes = v
+    .filter((l): l is { from: string; to: string; length: number; name?: string } =>
+      Boolean(l) && typeof l.length === "number" && typeof l.from === "string" && typeof l.to === "string",
+    )
+    .map((l) => `${l.name?.trim() || `${l.from}-${l.to}`}: ${numeroFmt.format(l.length)} m`);
+  return partes.length ? partes.join(" · ") : undefined;
+};
 const booleano = (v: unknown) =>
   typeof v === "boolean" ? (v ? "Sim" : "Não") : undefined;
 
@@ -176,6 +198,7 @@ const booleano = (v: unknown) =>
 const DETAIL_SPECS: Record<string, DetailSpec> = {
   frontage: { label: "Frente", format: metros },
   lotLength: { label: "Comprimento", format: metros },
+  lotSides: { label: "Medidas", format: lados },
   zoning: { label: "Zoneamento", format: texto },
   infrastructure: { label: "Infraestrutura", format: lista },
   builtArea: { label: "Área construída", format: metrosQuadrados },
@@ -205,7 +228,7 @@ export function buildFichaTecnica(p: Property): Caracteristica[] {
   push("Situação", STATUS_LABEL[p.status]);
   push(
     "Topografia",
-    p.topography ? TOPOGRAFIA_LABEL[p.topography] : NAO_INFORMADO,
+    topografiaLabel(p.topography) ?? NAO_INFORMADO,
   );
   push("Lote", p.lot || NAO_INFORMADO);
   push("Quadra", p.block || NAO_INFORMADO);
