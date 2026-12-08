@@ -23,7 +23,9 @@ export function Analytics() {
       const contato = CONTATOS.find((c) => c.match(link.href));
       if (!contato) return;
       track(contato.event, {
-        link_text: link.textContent?.trim().slice(0, 60) || link.getAttribute("aria-label") || undefined,
+        // innerText, not textContent: buttons carry a phone and a desktop label,
+        // and only the visible one should be reported.
+        link_text: link.innerText.replace(/\s+/g, " ").trim().slice(0, 60) || link.getAttribute("aria-label") || undefined,
       });
     }
     document.addEventListener("click", onClick, { capture: true });
