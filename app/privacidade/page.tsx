@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacidade" },
 };
 
-const ATUALIZADA_EM = "19 de novembro de 2026";
+const ATUALIZADA_EM = "8 de dezembro de 2026";
 const EMAIL = "avanzimoveis@gmail.com";
 
 const SECOES: { titulo: string; paragrafos: React.ReactNode[] }[] = [
