@@ -8,7 +8,7 @@ const NUMEROS: {
 }[] = [
   {
     icon: "users",
-    value: "+600 famílias",
+    value: "+750 famílias",
     label: "Famílias guiadas até a escritura com consultoria por perfil, não vendemos volume, conduzimos decisão.",
   },
   {

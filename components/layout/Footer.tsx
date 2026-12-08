@@ -15,8 +15,8 @@ export function Footer() {
           <Image
             src="/logo-recorte.png"
             alt="Avanz Imóveis"
-            width={426}
-            height={140}
+            width={146}
+            height={48}
             className="h-12 w-auto brightness-0 invert"
           />
           <p className="mt-5 max-w-sm text-sm leading-relaxed">

@@ -98,8 +98,8 @@ export function QuickLeadForm({ variant = "hero" }: Props) {
           className="btn-primary mt-2 w-full !px-4 text-sm sm:!px-7 sm:text-base"
         >
           <Icon name="whatsapp" size={18} />
-          <span className="sm:hidden">Enviar pelo WhatsApp</span>
-          <span className="hidden sm:inline">Enviar e continuar no WhatsApp</span>
+          <span className="lg:hidden">Enviar pelo WhatsApp</span>
+          <span className="hidden lg:inline">Enviar e continuar no WhatsApp</span>
         </button>
         <p className="text-center text-xs text-muted">
           Ao enviar, você inicia o atendimento pelo WhatsApp (canal principal).

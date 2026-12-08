@@ -38,7 +38,8 @@ export type Property = {
   block?: string;
   development?: string;
   area: number;
-  topography?: Topography;
+  /** One of `Topography`, or free text when none of them fits. */
+  topography?: string;
   bedrooms?: number;
   bathrooms?: number;
   parkingSpots?: number;
@@ -67,6 +68,8 @@ export type PartnerUnit = {
   developmentCode: string;
   /** Ausente quando a origem não informa — exibir "sob consulta". */
   price?: number;
+  /** m²; ausente quando a origem não informa. */
+  area?: number;
   photos: PartnerPhoto[];
 };
 
@@ -92,6 +95,8 @@ export type PropertyFilters = {
 export type PartnerUnitFilters = {
   cities: { name: string; count: number }[];
   developments: { code: string; name: string; city: string; count: number }[];
+  /** m² range of the shown units; absent or null when none has an area. */
+  area?: { min: number; max: number } | null;
 };
 
 export type PropertySort =
@@ -101,7 +106,7 @@ export type PropertySort =
   | "areaAsc"
   | "areaDesc";
 
-export type PartnerSort = "recent" | "priceAsc" | "priceDesc";
+export type PartnerSort = "recent" | "priceAsc" | "priceDesc" | "areaAsc" | "areaDesc";
 
 export type PropertyQuery = {
   page?: number;
@@ -128,5 +133,7 @@ export type PartnerQuery = {
   developmentCode?: string;
   minPrice?: number;
   maxPrice?: number;
+  minArea?: number;
+  maxArea?: number;
   sort?: PartnerSort;
 };

@@ -32,7 +32,7 @@
   }
 
   body {
-    @apply bg-[#12131D] text-ink antialiased;
+    @apply bg-[#12131D] text-base text-ink antialiased;
     overflow-x: clip;
     font-feature-settings: "ss01", "cv11";
   }
@@ -63,8 +63,57 @@
     @apply inline-flex items-center justify-center gap-2 rounded-pill border border-white/30 px-6 py-3 font-medium text-white transition hover:border-white hover:bg-white/10;
   }
 
+  /* Buttons never wrap their label, and on phones they fill the space they sit
+     in, centred and capped so they never get too wide (Igor, 30/11/2026). */
+  /* Plain CSS, not @apply: Tailwind rejects @apply of width utilities here as a
+     circular dependency because the selectors below mention `.w-full`. */
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost-light {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 639px) {
+    /* `flex`, not `inline-flex`: auto margins only centre block-level boxes. */
+    .btn-primary,
+    .btn-secondary,
+    .btn-ghost-light {
+      display: flex;
+      width: 100%;
+      max-width: 24rem;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+
+  @media (max-width: 399px) {
+    .btn-primary,
+    .btn-secondary,
+    .btn-ghost-light {
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+  }
+
+  /* Full-width buttons get the same cap at every size, so a wide column on a
+     tablet does not stretch them to 650px. */
+  .btn-primary.w-full,
+  .btn-secondary.w-full,
+  .btn-ghost-light.w-full {
+    display: flex;
+    max-width: 24rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .btn-primary > svg,
+  .btn-secondary > svg,
+  .btn-ghost-light > svg {
+    @apply shrink-0;
+  }
+
   .eyebrow {
-    @apply inline-block text-xs font-semibold uppercase tracking-[0.2em] text-orange-deep;
+    @apply inline-block text-sm font-semibold uppercase tracking-[0.2em] text-orange-deep;
   }
 
   .section-title {

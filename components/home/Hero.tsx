@@ -20,7 +20,8 @@ type Props = {
 };
 
 const DEFAULT_STATS = [
-  { value: "+600", label: "famílias atendidas" },
+  // Número informado pelo Igor em 30/11/2026.
+  { value: "+750", label: "famílias atendidas" },
   { value: "+9", label: "anos de experiência" },
   { value: "CRECI", label: "8638-MG" },
 ];

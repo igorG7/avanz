@@ -46,6 +46,8 @@ export type ImovelDetalheProps = {
   descricao?: string;
   ficha: Caracteristica[];
   fotos: string[];
+  /** Captions in the same order as `fotos`, used in each photo's alt text. */
+  legendas?: (string | undefined)[];
   /** Nota de origem — usada para deixar claro quando o imóvel é da carteira parceira. */
   aviso?: string;
   /** Como o imóvel é descrito nas mensagens de WhatsApp. */
@@ -57,6 +59,8 @@ export type ImovelDetalheProps = {
   /** Volta para a vitrine no mesmo estado (aba, filtros e página) em que o visitante estava. */
   voltarHref: string;
   voltarLabel: string;
+  /** Página do empreendimento a que o lote pertence, quando publicada. */
+  empreendimento?: { nome: string; href: string };
 };
 
 export function ImovelDetalhe({
@@ -73,6 +77,7 @@ export function ImovelDetalhe({
   descricao,
   ficha,
   fotos,
+  legendas,
   aviso,
   descricaoCurta,
   url,
@@ -81,6 +86,7 @@ export function ImovelDetalhe({
   similaresIntro,
   voltarHref,
   voltarLabel,
+  empreendimento,
 }: ImovelDetalheProps) {
   const ref = refMensagem || referencia;
   const ctaMessage = `Olá! Tenho interesse no ${descricaoCurta} (ref ${ref}).`;
@@ -102,35 +108,42 @@ export function ImovelDetalhe({
           <div className="container-content pt-10 sm:pt-12">
             <Link
               href={voltarHref}
-              className="inline-flex items-center gap-2 rounded-pill border border-line bg-white px-4 py-2 text-sm font-semibold text-navy shadow-card transition hover:border-orange/40 hover:text-orange-deep"
+              // Back link, not a call to action: it stays compact and on one line.
+              className="inline-flex max-w-full items-center gap-2 whitespace-nowrap rounded-pill border border-line bg-white px-4 py-2 text-sm font-semibold text-navy shadow-card transition hover:border-orange/40 hover:text-orange-deep"
             >
-              <span aria-hidden className="rotate-180">
+              <span aria-hidden className="shrink-0 rotate-180">
                 <Icon name="arrow-right" size={14} />
               </span>
-              {voltarLabel}
+              {/* The partner label does not fit a 320px phone; the link keeps its tab and filters. */}
+              <span className="min-w-0 truncate sm:hidden">Voltar para os imóveis</span>
+              <span className="hidden min-w-0 truncate sm:inline">{voltarLabel}</span>
             </Link>
 
             <nav
               aria-label="Caminho"
-              className="mt-6 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-muted"
+              // Hidden on phones, where the back link above is enough; from sm up it is
+              // one line and the last segment truncates with "…".
+              className="mt-6 hidden min-w-0 items-center gap-x-1.5 whitespace-nowrap text-sm text-muted sm:flex"
             >
-              <Link href="/" className="hover:text-navy">
+              <Link href="/" className="shrink-0 hover:text-navy">
                 Início
               </Link>
-              <span aria-hidden className="text-base text-muted/60">
+              <span aria-hidden className="shrink-0 text-base text-muted/60">
                 ›
               </span>
-              <Link href={voltarHref} className="hover:text-navy">
+              <Link href={voltarHref} className="shrink-0 hover:text-navy">
                 Imóveis
               </Link>
-              <span aria-hidden className="text-base text-muted/60">
+              <span aria-hidden className="shrink-0 text-base text-muted/60">
                 ›
               </span>
-              <span className="font-medium text-navy">{breadcrumb}</span>
+              <span title={breadcrumb} className="min-w-0 truncate font-medium text-navy">
+                {breadcrumb}
+              </span>
             </nav>
 
             <div className="mt-8 max-w-4xl">
-              <span className="text-xs font-semibold uppercase tracking-widest text-orange-deep">
+              <span className="text-sm font-semibold uppercase tracking-widest text-orange-deep">
                 {eyebrow}
               </span>
               <h1 className="mt-2 font-display text-3xl font-bold leading-tight text-navy sm:text-4xl">
@@ -144,7 +157,13 @@ export function ImovelDetalhe({
           <div className="container-content grid gap-10 pt-10 lg:grid-cols-[1.4fr_1fr]">
             <div>
               {fotos.length > 0 ? (
-                <Galeria fotos={fotos} alt={titulo} badge={badge} />
+                <Galeria
+                  fotos={fotos}
+                  // Alt names the place too, so a photo still makes sense out of context.
+                  alt={cidade === NAO_INFORMADO || titulo.toLowerCase().includes(cidade.toLowerCase()) ? titulo : `${titulo}, ${cidade}`}
+                  legendas={legendas}
+                  badge={badge}
+                />
               ) : (
                 <div className="flex aspect-[16/10] items-center justify-center rounded-card border border-line bg-white text-navy/25">
                   <Icon name="map" size={48} />
@@ -152,8 +171,9 @@ export function ImovelDetalhe({
               )}
             </div>
 
-            <aside>
-              <div className="rounded-card border border-line bg-white p-6 shadow-card">
+            {/* min-w-0: the one-line buttons must not widen the grid column on 320px phones. */}
+            <aside className="min-w-0">
+              <div className="rounded-card border border-line bg-white p-6 shadow-card max-[399px]:p-4">
                 <div className="flex items-center justify-between gap-3">
                   <span className="rounded-pill bg-offwhite px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-muted">
                     REF · {referencia}
@@ -166,7 +186,7 @@ export function ImovelDetalhe({
                 </div>
 
                 <div className="mt-5">
-                  <span className="text-xs font-semibold uppercase tracking-widest text-orange-deep">
+                  <span className="text-sm font-semibold uppercase tracking-widest text-orange-deep">
                     Valor
                   </span>
                   <p className="mt-2 font-display text-3xl font-bold text-navy">
@@ -184,23 +204,33 @@ export function ImovelDetalhe({
                   </p>
                 )}
 
+                {empreendimento && (
+                  <Link
+                    href={empreendimento.href}
+                    className="mt-4 flex items-center justify-between gap-3 rounded-card border border-line bg-offwhite p-4 text-sm font-semibold text-navy transition hover:border-orange/40 hover:text-orange-deep"
+                  >
+                    Conheça o empreendimento {empreendimento.nome}
+                    <Icon name="arrow-right" size={16} className="shrink-0" />
+                  </Link>
+                )}
+
                 <div className="mt-7 space-y-4">
                   <a
                     href={ctaLinkVisita}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-primary w-full"
+                    className="btn-primary w-full whitespace-nowrap max-[399px]:px-4 max-[399px]:text-sm"
                   >
-                    <Icon name="calendar" size={18} />
+                    <Icon name="calendar" size={18} className="shrink-0" />
                     Agendar visita
                   </a>
                   <a
                     href={ctaLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-secondary w-full"
+                    className="btn-secondary w-full whitespace-nowrap max-[399px]:px-4 max-[399px]:text-sm"
                   >
-                    <Icon name="whatsapp" size={16} />
+                    <Icon name="whatsapp" size={18} className="shrink-0" />
                     Falar com a Avanz
                   </a>
                 </div>
@@ -210,9 +240,9 @@ export function ImovelDetalhe({
                     href={shareLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-card border border-line bg-offwhite px-4 py-2.5 text-sm font-semibold text-navy transition hover:border-orange/40 hover:text-orange-deep"
+                    className="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-card border border-line bg-offwhite px-4 py-2.5 text-sm font-semibold text-navy transition hover:border-orange/40 hover:text-orange-deep max-[399px]:px-3 max-[399px]:text-[0.875rem]"
                   >
-                    <Icon name="share" size={16} />
+                    <Icon name="share" size={18} className="shrink-0" />
                     Compartilhar via WhatsApp
                   </a>
                 </div>
@@ -267,7 +297,7 @@ export function ImovelDetalhe({
                       </dt>
                       <dd
                         className={`mt-2 font-display text-base font-semibold ${
-                          c.value === NAO_INFORMADO ? "text-muted/70" : "text-navy"
+                          c.value === NAO_INFORMADO ? "text-muted" : "text-navy"
                         }`}
                       >
                         {c.value}

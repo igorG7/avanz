@@ -1,13 +1,15 @@
 import type { MetadataRoute } from "next";
 import { listProperties } from "@/lib/api/imoveis";
 import type { Property } from "@/lib/api/types";
+import { cidadePath, cidades } from "@/lib/content/cidades";
+import { empreendimentos } from "@/lib/content/empreendimentos";
 import { absoluteUrl } from "@/lib/site";
 
 const PAGE_SIZE = 50;
 const MAX_PAGES = 20;
 
-// Unidades do parceiro ficam de fora até decidirmos se elas seguem indexáveis
-// ou se passam a apontar para a página do empreendimento.
+// Unidades do parceiro ficam de fora: a ficha delas tem noindex (decisão do
+// Igor, 30/11/2026), e a busca deve chegar pela página do empreendimento.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const fixas: MetadataRoute.Sitemap = [
     { url: absoluteUrl("/"), changeFrequency: "weekly", priority: 1 },
@@ -18,6 +20,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const imoveis = await carregarImoveis();
   return [
     ...fixas,
+    ...cidades
+      .filter((c) => c.publicado)
+      .map((c) => ({
+        url: absoluteUrl(cidadePath(c)),
+        changeFrequency: "weekly" as const,
+        priority: 0.9,
+      })),
+    ...empreendimentos
+      .filter((e) => e.publicado)
+      .map((e) => ({
+        url: absoluteUrl(`/empreendimentos/${e.slug}`),
+        changeFrequency: "weekly" as const,
+        priority: 0.9,
+      })),
     ...imoveis.map((p) => ({
       url: absoluteUrl(`/imoveis/${p.slug}`),
       lastModified: p.updatedAt ? new Date(p.updatedAt) : undefined,

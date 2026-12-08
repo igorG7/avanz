@@ -4,6 +4,7 @@ import { CatalogoIndisponivel } from "@/components/imoveis/CatalogoIndisponivel"
 import { ImovelDetalhe } from "@/components/imoveis/ImovelDetalhe";
 import { getPropertyBySlug, listProperties } from "@/lib/api/imoveis";
 import type { Property } from "@/lib/api/types";
+import { empreendimentoPublicadoDoLote } from "@/lib/content/empreendimentos";
 import { absoluteUrl, metaDescription } from "@/lib/site";
 import {
   RET_PARAM,
@@ -69,9 +70,11 @@ export default async function ImovelPage({
 
   const imovel = res.data;
   const tipo = TIPO_LABEL[imovel.type] ?? imovel.type;
-  const fotos = [...(imovel.photos ?? [])]
-    .sort((a, b) => Number(b.cover) - Number(a.cover) || a.order - b.order)
-    .map((f) => f.url);
+  const ordenadas = [...(imovel.photos ?? [])].sort(
+    (a, b) => Number(b.cover) - Number(a.cover) || a.order - b.order,
+  );
+  const fotos = ordenadas.map((f) => f.url);
+  const legendas = ordenadas.map((f) => f.caption);
 
   // O estado da vitrine segue junto nos similares, para a volta continuar valendo.
   const similares = (await carregarSimilares(imovel)).map((card) => ({
@@ -106,6 +109,7 @@ export default async function ImovelPage({
       descricao={imovel.description}
       ficha={buildFichaTecnica(imovel)}
       fotos={fotos}
+      legendas={legendas}
       descricaoCurta={`${tipo.toLowerCase()} em ${imovel.district}, ${imovel.city}`}
       url={absoluteUrl(`/imoveis/${imovel.slug}`)}
       similares={similares}
@@ -113,8 +117,14 @@ export default async function ImovelPage({
       similaresIntro="Selecionados pela consultoria Avanz, mesma região ou mesmo perfil."
       voltarHref={voltarHref}
       voltarLabel="Voltar para os imóveis"
+      empreendimento={linkEmpreendimento(imovel.development)}
     />
   );
+}
+
+function linkEmpreendimento(development?: string) {
+  const emp = empreendimentoPublicadoDoLote(development);
+  return emp ? { nome: emp.nome, href: `/empreendimentos/${emp.slug}` } : undefined;
 }
 
 async function carregarSimilares(imovel: Property) {

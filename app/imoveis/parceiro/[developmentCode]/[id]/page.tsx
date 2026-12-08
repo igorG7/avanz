@@ -24,8 +24,11 @@ import { absoluteUrl, metaDescription } from "@/lib/site";
 
 type Params = { developmentCode: string; id: string };
 
-const AVISO =
-  "Unidade da carteira do nosso parceiro J.Lemara, lida ao vivo do acervo dele. Área, topografia e documentação são confirmadas pelo consultor antes da visita.";
+// The API serves a periodically synced copy of the partner catalog, not a live read.
+function aviso(temArea: boolean): string {
+  const confere = temArea ? "Topografia e documentação são confirmadas" : "Área, topografia e documentação são confirmadas";
+  return `Unidade da carteira do nosso parceiro J.Lemara, atualizada a partir do acervo dele. ${confere} pelo consultor antes da visita.`;
+}
 
 export async function generateMetadata({
   params,
@@ -58,6 +61,9 @@ export async function generateMetadata({
     alternates: {
       canonical: partnerHref(unidade.developmentCode, unidade.id),
     },
+    // Hundreds of near-identical, short-lived partner pages would compete with the
+    // development and city pages; search traffic should land on those instead.
+    robots: { index: false, follow: true },
     openGraph: capa ? { images: [{ url: capa }] } : undefined,
   };
 }
@@ -87,9 +93,9 @@ export default async function ParceiroPage({
   const bairro = titleCase(unidade.district);
   const local = localizacaoParceiro(unidade);
   const titulo = titleCase(unidade.title);
-  const fotos = [...unidade.photos]
-    .sort((a, b) => a.order - b.order)
-    .map((f) => f.url);
+  const ordenadas = [...unidade.photos].sort((a, b) => a.order - b.order);
+  const fotos = ordenadas.map((f) => f.url);
+  const legendas = ordenadas.map((f) => f.caption);
 
   const vizinhos = await listPartnerUnits({
     developmentCode: unidade.developmentCode,
@@ -122,7 +128,8 @@ export default async function ParceiroPage({
       badge="Parceiro"
       ficha={buildFichaParceiro(unidade)}
       fotos={fotos}
-      aviso={AVISO}
+      legendas={legendas}
+      aviso={aviso(typeof unidade.area === "number")}
       descricaoCurta={local ? `lote em ${local}` : "lote"}
       url={absoluteUrl(partnerHref(unidade.developmentCode, unidade.id))}
       similares={similares}

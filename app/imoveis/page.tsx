@@ -62,7 +62,8 @@ const ORDENS_PROPRIA = [
   { value: "areaAsc", label: "Menor área" },
 ];
 
-const ORDENS_PARCEIRO = ORDENS_PROPRIA.filter((o) => !o.value.startsWith("area"));
+// The API sorts partner units by area too (api-imoveis-avanz#26).
+const ORDENS_PARCEIRO = ORDENS_PROPRIA;
 
 function ordemValida<T extends string>(
   value: string | undefined,
@@ -142,8 +143,8 @@ export default async function ImoveisPage({
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/75">
               {HIGHLIGHTS.map((h) => (
                 <li key={h.label} className="flex items-center gap-2">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/5 text-orange-bright">
-                    <Icon name={h.icon} size={14} />
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/5 text-orange-bright">
+                    <Icon name={h.icon} size={26} />
                   </span>
                   {h.label}
                 </li>
@@ -325,6 +326,8 @@ async function carregarParceiros(
       developmentCode: query.loteamento,
       minPrice: num(query.precoMin),
       maxPrice: num(query.precoMax),
+      minArea: num(query.areaMin),
+      maxArea: num(query.areaMax),
       sort: ordemValida<PartnerSort>(query.ordem, ORDENS_PARCEIRO),
     }),
     getPartnerFilters(),
@@ -346,8 +349,9 @@ async function carregarParceiros(
           count: d.count,
         })),
         precoRange: null,
+        areaRange: filtros.data.area ?? null,
       }
-    : { cidades: [], loteamentos: [], precoRange: null };
+    : { cidades: [], loteamentos: [], precoRange: null, areaRange: null };
 
   if (!lista.ok) {
     return { cards: [], total: 0, hasMore: false, opcoes, erro: lista.message };

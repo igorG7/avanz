@@ -50,7 +50,7 @@ function Pill({
     <button
       type="button"
       onClick={onClick}
-      className={`rounded-card border px-3 py-1.5 text-xs font-semibold transition ${
+      className={`rounded-card border px-3 py-1.5 text-[0.875rem] font-semibold transition ${
         active
           ? "border-orange bg-orange text-white"
           : "border-white/15 bg-white/[0.04] text-white/85 hover:border-white/40 hover:bg-white/10"
@@ -121,7 +121,7 @@ export function FiltrosImoveis({
           <button
             type="button"
             onClick={limpar}
-            className="text-xs font-medium text-white/60 transition hover:text-white"
+            className="text-[0.875rem] font-medium text-white/60 transition hover:text-white"
           >
             Limpar
           </button>
@@ -130,9 +130,9 @@ export function FiltrosImoveis({
 
       {opcoes.tipos && opcoes.tipos.length > 0 && (
         <div className="mt-5">
-          <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60">
+          <h2 className="text-[0.875rem] font-semibold uppercase tracking-[0.2em] text-white/60">
             Tipo
-          </h3>
+          </h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {opcoes.tipos.map((t) => (
               <Pill
@@ -150,9 +150,9 @@ export function FiltrosImoveis({
 
       {opcoes.cidades.length > 0 && (
         <div className="mt-6 border-t border-white/10 pt-5">
-          <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60">
+          <h2 className="text-[0.875rem] font-semibold uppercase tracking-[0.2em] text-white/60">
             Cidade
-          </h3>
+          </h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {opcoes.cidades.map((c) => (
               <Pill
@@ -170,10 +170,11 @@ export function FiltrosImoveis({
 
       {opcoes.loteamentos.length > 0 && (
         <div className="mt-6 border-t border-white/10 pt-5">
-          <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60">
+          <h2 className="text-[0.875rem] font-semibold uppercase tracking-[0.2em] text-white/60">
             {loteamentoLabel}
-          </h3>
+          </h2>
           <select
+            aria-label={loteamentoLabel}
             value={query.loteamento ?? ""}
             onChange={(e) => navigate({ loteamento: e.target.value })}
             className={`mt-3 ${inputClass} [&>option]:text-navy`}
@@ -197,9 +198,9 @@ export function FiltrosImoveis({
         }}
       >
         <div className="mt-6 border-t border-white/10 pt-5">
-          <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60">
+          <h2 className="text-[0.875rem] font-semibold uppercase tracking-[0.2em] text-white/60">
             Faixa de preço (R$)
-          </h3>
+          </h2>
           <div className="mt-3 grid grid-cols-2 gap-2">
             <input
               type="number"
@@ -232,9 +233,9 @@ export function FiltrosImoveis({
 
         {opcoes.areaRange !== undefined && (
           <div className="mt-6 border-t border-white/10 pt-5">
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60">
+            <h2 className="text-[0.875rem] font-semibold uppercase tracking-[0.2em] text-white/60">
               Área (m²)
-            </h3>
+            </h2>
             <div className="mt-3 grid grid-cols-2 gap-2">
               <input
                 type="number"
@@ -268,7 +269,7 @@ export function FiltrosImoveis({
 
         <button
           type="submit"
-          className="mt-5 w-full rounded-pill bg-orange px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-bright"
+          className="mx-auto mt-5 block w-full max-w-sm rounded-pill bg-orange px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-bright"
         >
           Aplicar
         </button>
@@ -288,7 +289,7 @@ export function OrdenarSelect({
   const [, startTransition] = useTransition();
 
   return (
-    <label className="flex items-center gap-2 text-xs text-muted">
+    <label className="flex items-center gap-2 text-[0.875rem] text-muted">
       <span className="font-semibold uppercase tracking-widest">Ordenar</span>
       <select
         value={query.ordem ?? "recent"}

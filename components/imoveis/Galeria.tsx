@@ -8,12 +8,18 @@ import { Icon } from "@/components/ui/Icon";
 type Props = {
   fotos: string[];
   alt: string;
+  /** Captions in the same order as `fotos`; a caption makes that photo's alt specific. */
+  legendas?: (string | undefined)[];
   badge?: string;
   /** Miniaturas visíveis antes de aparecer o "+N". */
   maxThumbs?: number;
 };
 
-export function Galeria({ fotos, alt, badge, maxThumbs = 8 }: Props) {
+export function Galeria({ fotos, alt, legendas, badge, maxThumbs = 8 }: Props) {
+  const altDe = (i: number) => {
+    const legenda = legendas?.[i]?.trim();
+    return legenda ? `${alt}: ${legenda}` : `${alt}, foto ${i + 1}`;
+  };
   const [selected, setSelected] = useState(0);
   const [modalAberto, setModalAberto] = useState(false);
 
@@ -32,7 +38,7 @@ export function Galeria({ fotos, alt, badge, maxThumbs = 8 }: Props) {
       <div className="relative aspect-[16/10] overflow-hidden rounded-card bg-line shadow-card">
         <Image
           src={mainSrc}
-          alt={alt}
+          alt={altDe(fotos[selected] ? selected : 0)}
           fill
           priority
           sizes="(min-width: 1024px) 60vw, 100vw"
@@ -74,7 +80,7 @@ export function Galeria({ fotos, alt, badge, maxThumbs = 8 }: Props) {
               >
                 <Image
                   src={src}
-                  alt={`${alt}, foto ${i + 1}`}
+                  alt={altDe(i)}
                   fill
                   sizes="(min-width: 1024px) 15vw, 25vw"
                   className="object-cover"
@@ -110,6 +116,7 @@ export function Galeria({ fotos, alt, badge, maxThumbs = 8 }: Props) {
         <ModalFotos
           fotos={fotos}
           alt={alt}
+          altDe={altDe}
           onSelecionar={(i) => {
             setSelected(i);
             setModalAberto(false);
@@ -124,11 +131,12 @@ export function Galeria({ fotos, alt, badge, maxThumbs = 8 }: Props) {
 type ModalProps = {
   fotos: string[];
   alt: string;
+  altDe: (i: number) => string;
   onSelecionar: (index: number) => void;
   onFechar: () => void;
 };
 
-function ModalFotos({ fotos, alt, onSelecionar, onFechar }: ModalProps) {
+function ModalFotos({ fotos, alt, altDe, onSelecionar, onFechar }: ModalProps) {
   const fecharRef = useRef<HTMLButtonElement>(null);
   const origemRef = useRef<Element | null>(null);
 
@@ -196,7 +204,7 @@ function ModalFotos({ fotos, alt, onSelecionar, onFechar }: ModalProps) {
           >
             <Image
               src={src}
-              alt={`${alt}, foto ${i + 1}`}
+              alt={altDe(i)}
               fill
               sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
               className="object-cover transition duration-500 group-hover:scale-105"
