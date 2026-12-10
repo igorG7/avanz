@@ -84,6 +84,19 @@ export function Footer() {
                 href="https://instagram.com/avanzimoveis"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Instagram @avanzimoveis"
+                className="hover:text-white"
+              >
+                @avanzimoveis
+              </a>
+            </li>
+            <li className="flex items-center gap-2.5">
+              <Icon name="tiktok" size={16} className="text-orange" />
+              <a
+                href="https://www.tiktok.com/@avanzimoveis"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TikTok @avanzimoveis"
                 className="hover:text-white"
               >
                 @avanzimoveis

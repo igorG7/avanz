@@ -58,5 +58,6 @@ export const organizationJsonLd = {
   sameAs: [
     "https://instagram.com/avanzimoveis",
     "https://facebook.com/avanzimoveis",
+    "https://www.tiktok.com/@avanzimoveis",
   ],
 };
