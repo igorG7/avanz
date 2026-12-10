@@ -112,6 +112,18 @@ export function Footer() {
                 Centro · Mateus Leme/MG
               </span>
             </li>
+            <li className="flex items-start gap-2.5">
+              <Icon
+                name="clock"
+                size={16}
+                className="mt-0.5 shrink-0 text-orange"
+              />
+              <span className="leading-relaxed">
+                Segunda a sexta, 9h às 18h
+                <br />
+                Sábado, 9h às 13h
+              </span>
+            </li>
           </ul>
         </div>
       </div>

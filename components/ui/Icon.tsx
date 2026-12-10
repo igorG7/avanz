@@ -29,7 +29,8 @@ export type IconName =
   | "sliders"
   | "share"
   | "close"
-  | "calendar";
+  | "calendar"
+  | "clock";
 
 const paths: Record<IconName, ReactElement> = {
   whatsapp: (
@@ -199,6 +200,12 @@ const paths: Record<IconName, ReactElement> = {
       <line x1="10" y1="4" x2="10" y2="9" />
       <line x1="22" y1="4" x2="22" y2="9" />
       <line x1="5" y1="13" x2="27" y2="13" />
+    </>
+  ),
+  clock: (
+    <>
+      <circle cx="16" cy="16" r="12" />
+      <path d="M16 9v7l4.5 3" />
     </>
   ),
 };
