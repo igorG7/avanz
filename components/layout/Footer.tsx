@@ -84,6 +84,19 @@ export function Footer() {
                 href="https://instagram.com/avanzimoveis"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Instagram @avanzimoveis"
+                className="hover:text-white"
+              >
+                @avanzimoveis
+              </a>
+            </li>
+            <li className="flex items-center gap-2.5">
+              <Icon name="tiktok" size={16} className="text-orange" />
+              <a
+                href="https://www.tiktok.com/@avanzimoveis"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TikTok @avanzimoveis"
                 className="hover:text-white"
               >
                 @avanzimoveis
@@ -110,6 +123,18 @@ export function Footer() {
                 Rua Guaraciaba Passos, 1050
                 <br />
                 Centro · Mateus Leme/MG
+              </span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <Icon
+                name="clock"
+                size={16}
+                className="mt-0.5 shrink-0 text-orange"
+              />
+              <span className="leading-relaxed">
+                Segunda a sexta, 9h às 18h
+                <br />
+                Sábado, 9h às 13h
               </span>
             </li>
           </ul>

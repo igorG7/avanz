@@ -28,8 +28,24 @@ export const organizationJsonLd = {
     streetAddress: "Rua Guaraciaba Passos, 1050",
     addressLocality: "Mateus Leme",
     addressRegion: "MG",
+    postalCode: "35670-000",
     addressCountry: "BR",
   },
+  // Must match the Google Business Profile (Igor, 10/12/2026).
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "18:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: "Saturday",
+      opens: "09:00",
+      closes: "13:00",
+    },
+  ],
   areaServed: {
     "@type": "AdministrativeArea",
     name: "Região Metropolitana de Belo Horizonte",
@@ -42,5 +58,6 @@ export const organizationJsonLd = {
   sameAs: [
     "https://instagram.com/avanzimoveis",
     "https://facebook.com/avanzimoveis",
+    "https://www.tiktok.com/@avanzimoveis",
   ],
 };

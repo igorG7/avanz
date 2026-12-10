@@ -10,6 +10,7 @@ export type IconName =
   | "arrow-right"
   | "instagram"
   | "facebook"
+  | "tiktok"
   | "phone"
   | "route"
   | "trending-up"
@@ -29,7 +30,8 @@ export type IconName =
   | "sliders"
   | "share"
   | "close"
-  | "calendar";
+  | "calendar"
+  | "clock";
 
 const paths: Record<IconName, ReactElement> = {
   whatsapp: (
@@ -71,6 +73,9 @@ const paths: Record<IconName, ReactElement> = {
   ),
   facebook: (
     <path d="M18 28v-9h3l1-4h-4v-2.5c0-1.1.5-2 2-2h2V7s-2-.3-3.7-.3C15.6 6.7 14 8.4 14 11v4h-3v4h3v9z" />
+  ),
+  tiktok: (
+    <path d="M21 4h-4.2v16.3a3.4 3.4 0 1 1-3.4-3.4c.37 0 .72.06 1.05.16v-4.27A7.6 7.6 0 1 0 21 20.3v-8.1A9.6 9.6 0 0 0 26.6 14V9.8A5.6 5.6 0 0 1 21 4.2z" />
   ),
   phone: (
     <path d="M9 5h4l2 5-3 2a14 14 0 0 0 8 8l2-3 5 2v4a3 3 0 0 1-3 3A20 20 0 0 1 6 8a3 3 0 0 1 3-3z" />
@@ -201,6 +206,12 @@ const paths: Record<IconName, ReactElement> = {
       <line x1="5" y1="13" x2="27" y2="13" />
     </>
   ),
+  clock: (
+    <>
+      <circle cx="16" cy="16" r="12" />
+      <path d="M16 9v7l4.5 3" />
+    </>
+  ),
 };
 
 type Props = SVGProps<SVGSVGElement> & {
@@ -209,7 +220,7 @@ type Props = SVGProps<SVGSVGElement> & {
 };
 
 export function Icon({ name, size = 24, className, ...rest }: Props) {
-  const isFilled = name === "whatsapp" || name === "facebook" || name === "phone";
+  const isFilled = name === "whatsapp" || name === "facebook" || name === "tiktok" || name === "phone";
   return (
     <svg
       width={size}
