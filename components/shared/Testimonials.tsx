@@ -74,7 +74,7 @@ export function Testimonials({
               </header>
 
               {/* Quote */}
-              <blockquote className="relative z-10 mt-5 font-display text-base font-medium leading-relaxed text-ink sm:text-lg">
+              <blockquote className="relative z-10 mt-5 text-pretty font-display text-base font-medium leading-relaxed text-ink sm:text-lg">
                 {d.quote}
               </blockquote>
             </figure>
