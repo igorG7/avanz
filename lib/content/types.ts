@@ -16,4 +16,6 @@ export type Depoimento = {
   quote: string;
   nome: string;
   contexto: string;
+  /** Avaliação pública no Google: o card mostra a origem com uma estrela. */
+  google?: boolean;
 };

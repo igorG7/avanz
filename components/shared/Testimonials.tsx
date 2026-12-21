@@ -1,5 +1,6 @@
 import type { Depoimento } from "@/lib/content/types";
 import { Icon } from "@/components/ui/Icon";
+import { AVALIACOES_GOOGLE_URL } from "@/lib/content/institucional";
 
 type Props = {
   depoimentos: Depoimento[];
@@ -35,9 +36,10 @@ export function Testimonials({
         <div
           className={`mt-12 grid gap-6 ${depoimentos.length > 1 ? "md:grid-cols-2" : "max-w-3xl"}`}
         >
-          {depoimentos.map((d) => (
+          {/* Index key: every card is signed "Cliente Avanz" */}
+          {depoimentos.map((d, i) => (
             <figure
-              key={d.nome}
+              key={i}
               className="relative isolate flex min-w-0 flex-col overflow-hidden rounded-card border border-line bg-offwhite p-7 transition hover:-translate-y-0.5 hover:border-orange/40 hover:shadow-card"
             >
               {/* Decorative quote mark in the corner */}
@@ -62,7 +64,7 @@ export function Testimonials({
                   </div>
                   <div className="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs text-muted">
                     <Icon
-                      name="map"
+                      name={d.google ? "star" : "map"}
                       size={12}
                       className="shrink-0 text-orange-deep"
                     />
@@ -78,6 +80,19 @@ export function Testimonials({
             </figure>
           ))}
         </div>
+        {depoimentos.some((d) => d.google) && (
+          <div className="mt-10 flex justify-center">
+            <a
+              href={AVALIACOES_GOOGLE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary"
+            >
+              <Icon name="star" size={16} className="text-orange" />
+              Ver as avaliações no Google
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );
