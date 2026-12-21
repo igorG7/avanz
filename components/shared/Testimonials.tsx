@@ -63,11 +63,13 @@ export function Testimonials({
                     {d.nome}
                   </div>
                   <div className="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs text-muted">
-                    <Icon
-                      name={d.google ? "star" : "map"}
-                      size={12}
-                      className="shrink-0 text-orange-deep"
-                    />
+                    {!d.google && (
+                      <Icon
+                        name="map"
+                        size={12}
+                        className="shrink-0 text-orange-deep"
+                      />
+                    )}
                     <span className="min-w-0 truncate">{d.contexto}</span>
                   </div>
                 </div>
