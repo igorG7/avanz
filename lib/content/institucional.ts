@@ -38,19 +38,19 @@ export const depoimentos: Depoimento[] = [
     quote: "…Informa todas as cláusulas de contratos e presta um ótimo pós venda.",
     nome: "Cliente Avanz",
     contexto: "Avaliação no Google",
-    estrelas: 5,
+    google: true,
   },
   {
     quote: "…que atendimento excelente e cheio de empatia! Eles sonham junto com a gente",
     nome: "Cliente Avanz",
     contexto: "Avaliação no Google",
-    estrelas: 5,
+    google: true,
   },
   {
     quote: "Ótimo profissional, resolve tudo com muita clareza e agilidade, está de parabéns.",
     nome: "Cliente Avanz",
     contexto: "Avaliação no Google",
-    estrelas: 5,
+    google: true,
   },
   {
     // Enviado pelo WhatsApp, não está no Google.

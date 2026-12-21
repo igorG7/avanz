@@ -63,45 +63,24 @@ export function Testimonials({
                     {d.nome}
                   </div>
                   <div className="mt-0.5 flex min-w-0 items-center gap-1.5 text-xs text-muted">
-                    {!d.estrelas && (
-                      <Icon
-                        name="map"
-                        size={12}
-                        className="shrink-0 text-orange-deep"
-                      />
-                    )}
+                    <Icon
+                      name={d.google ? "star" : "map"}
+                      size={12}
+                      className="shrink-0 text-orange-deep"
+                    />
                     <span className="min-w-0 truncate">{d.contexto}</span>
                   </div>
                 </div>
               </header>
 
-              {d.estrelas ? (
-                <div
-                  role="img"
-                  aria-label={`${d.estrelas} de 5 estrelas`}
-                  className="relative z-10 mt-5 flex gap-1"
-                >
-                  {Array.from({ length: 5 }, (_, i) => (
-                    <Icon
-                      key={i}
-                      name="star"
-                      size={16}
-                      className={i < d.estrelas! ? "text-orange" : "text-line"}
-                    />
-                  ))}
-                </div>
-              ) : null}
-
               {/* Quote */}
-              <blockquote
-                className={`relative z-10 ${d.estrelas ? "mt-3" : "mt-5"} text-pretty font-display text-base font-medium leading-relaxed text-ink sm:text-lg`}
-              >
+              <blockquote className="relative z-10 mt-5 text-pretty font-display text-base font-medium leading-relaxed text-ink sm:text-lg">
                 {d.quote}
               </blockquote>
             </figure>
           ))}
         </div>
-        {depoimentos.some((d) => d.estrelas) && (
+        {depoimentos.some((d) => d.google) && (
           <div className="mt-10 flex justify-center">
             <a
               href={AVALIACOES_GOOGLE_URL}
