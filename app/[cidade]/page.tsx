@@ -21,6 +21,7 @@ import { processo } from "@/lib/content/institucional";
 import { carregarLotes, resumirLotes } from "@/lib/imoveis/empreendimento";
 import { formatPreco } from "@/lib/imoveis/view";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
+import { openGraph, ogDaCapa } from "@/lib/og";
 
 type Params = { cidade: string };
 
@@ -46,6 +47,7 @@ export async function generateMetadata({
       `Lotes à venda em ${c.nome}: compare loteamentos, metragens e condições, e fale com a Avanz pelo WhatsApp.`,
     alternates: { canonical: cidadePath(c) },
     robots: c.publicado ? undefined : { index: false, follow: true },
+    openGraph: openGraph(ogDaCapa(c.capa, c.nome)),
   };
 }
 

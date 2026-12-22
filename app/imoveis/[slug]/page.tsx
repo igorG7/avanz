@@ -22,6 +22,7 @@ import {
   propertyToCard,
   refAtendimento,
 } from "@/lib/imoveis/view";
+import { openGraph } from "@/lib/og";
 
 type Params = { slug: string };
 
@@ -47,7 +48,7 @@ export async function generateMetadata({
         `${TIPO_LABEL[imovel.type]} de ${formatArea(imovel.area)} em ${local}.`,
     ),
     alternates: { canonical: `/imoveis/${imovel.slug}` },
-    openGraph: capa ? { images: [{ url: capa }] } : undefined,
+    openGraph: openGraph(capa ? { url: capa } : undefined),
   };
 }
 

@@ -29,6 +29,7 @@ import {
 } from "@/lib/imoveis/empreendimento";
 import { propertyToCard } from "@/lib/imoveis/view";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
+import { openGraph, ogDaCapa } from "@/lib/og";
 
 type Params = { slug: string };
 
@@ -53,6 +54,7 @@ export async function generateMetadata({
       `Veja os lotes disponíveis no ${emp.nome}, em ${emp.cidade}: localização, metragens e condições. Fale com a Avanz pelo WhatsApp.`,
     alternates: { canonical: `/empreendimentos/${emp.slug}` },
     robots: emp.publicado ? undefined : { index: false, follow: true },
+    openGraph: openGraph(ogDaCapa(emp.capa, `Loteamento ${emp.nome}, em ${emp.cidade}`)),
   };
 }
 
