@@ -1,6 +1,6 @@
 // Generates the link-preview (Open Graph) images, 1200x630:
-//  - public/og/avanz.png: white logo on navy, used by every page without its own image;
-//  - <cover>.og.jpg next to each `capa:` in lib/content, with the logo in a corner.
+//  - public/og/avanz.png: the Avanz symbol on navy, used by every page without its own image;
+//  - <cover>.og.jpg next to each `capa:` in lib/content, with the symbol in a corner.
 // JPG/PNG on purpose: WhatsApp does not reliably show WebP previews.
 // Run with `npm run og` after adding or changing a cover.
 import { readFileSync, readdirSync, mkdirSync } from "node:fs";
@@ -12,28 +12,21 @@ const W = 1200;
 const H = 630;
 const NAVY = "#0F172A";
 
-// The wordmark is navy on transparent; on a dark background the navy parts
-// become white and the orange arrow stays orange.
-async function whiteLogo(width) {
-  const { data, info } = await sharp(path.join(root, "public/logo-recorte.png"))
+// The Avanz symbol (white A, orange arrow), chosen by Igor for link previews.
+// Source: his vector file, background removed (scripts/assets/simbolo.svg).
+function symbol(width) {
+  return sharp(path.join(root, "scripts/assets/simbolo.svg"), { density: 300 })
     .resize({ width })
-    .ensureAlpha()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
-  for (let i = 0; i < data.length; i += 4) {
-    const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
-    const orange = r > 150 && r - b > 100;
-    if (!orange) data[i] = data[i + 1] = data[i + 2] = 255;
-  }
-  return sharp(data, { raw: info }).png().toBuffer();
+    .png()
+    .toBuffer();
 }
 
 async function defaultImage() {
-  const logo = await whiteLogo(760);
+  const logo = await symbol(420);
   const { height } = await sharp(logo).metadata();
   mkdirSync(path.join(root, "public/og"), { recursive: true });
   await sharp({ create: { width: W, height: H, channels: 4, background: NAVY } })
-    .composite([{ input: logo, left: Math.round((W - 760) / 2), top: Math.round((H - height) / 2) }])
+    .composite([{ input: logo, left: Math.round((W - 420) / 2), top: Math.round((H - height) / 2) }])
     .png()
     .toFile(path.join(root, "public/og/avanz.png"));
   console.log("public/og/avanz.png");
@@ -47,7 +40,7 @@ async function coverImages() {
       capas.add(m[1]);
     }
   }
-  const logo = await whiteLogo(260);
+  const logo = await symbol(130);
   const { height: logoH } = await sharp(logo).metadata();
   // Dark band at the bottom so the logo reads on any photo.
   const shade = Buffer.from(
