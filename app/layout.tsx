@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { unstable_ViewTransition as ViewTransition } from "react";
 import { Analytics } from "@/components/layout/Analytics";
-import { SITE_NAME, SITE_URL, organizationJsonLd } from "@/lib/site";
+import { SITE_URL, organizationJsonLd } from "@/lib/site";
+import { openGraph } from "@/lib/og";
 import "./globals.css";
 
 // Font files live in the repo (variable, latin subset, from Fontsource 5.3.0)
@@ -29,11 +30,8 @@ export const metadata: Metadata = {
   },
   description:
     "Consultoria imobiliária com financiamento próprio na RMBH. Lotes, sítios e chácaras com direção clara, entender para atender.",
-  openGraph: {
-    type: "website",
-    siteName: SITE_NAME,
-    locale: "pt_BR",
-  },
+  openGraph: openGraph(),
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

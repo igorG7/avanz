@@ -6,7 +6,8 @@
     "dev": "next dev -p 5120",
     "build": "next build",
     "start": "next start -p 5120",
-    "lint": "next lint"
+    "lint": "next lint",
+    "og": "node scripts/og-images.mjs"
   },
   "dependencies": {
     "next": "15.5.16",

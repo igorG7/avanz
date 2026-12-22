@@ -21,6 +21,7 @@ import {
   titleCase,
 } from "@/lib/imoveis/view";
 import { absoluteUrl, metaDescription } from "@/lib/site";
+import { openGraph } from "@/lib/og";
 
 type Params = { developmentCode: string; id: string };
 
@@ -64,7 +65,7 @@ export async function generateMetadata({
     // Hundreds of near-identical, short-lived partner pages would compete with the
     // development and city pages; search traffic should land on those instead.
     robots: { index: false, follow: true },
-    openGraph: capa ? { images: [{ url: capa }] } : undefined,
+    openGraph: openGraph(capa ? { url: capa } : undefined),
   };
 }
 
